@@ -1,0 +1,757 @@
+/* =========================================================
+   SOLCITO · Landing "Los Reyes hoy seguro llegarán"
+   Colores y tipografía según el Manual de Identidad.
+
+   Breakpoints (mobile-first):
+     Mobile  : hasta 767px  (estilos base)
+     Tablet  : 768px – 1099px
+     Desktop : 1100px en adelante
+   ========================================================= */
+
+:root {
+  /* Primarios */
+  --azul: #014296;
+  --rojo: #e52622;
+  --amarillo: #efe837;
+  /* Secundarios */
+  --magenta: #db0080;
+  --celeste: #6addff;
+  --lila-claro: #fbfaff;
+  --blanco: #ffffff;
+  /* Apoyo */
+  --noche: #0a1d5c;
+  --texto: #1a1446;
+
+  --radius: 24px;
+  --sombra: 0 14px 34px rgba(1, 26, 80, .18);
+  --container: 1160px;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: "Poppins", system-ui, sans-serif;
+  font-weight: 400;
+  color: var(--texto);
+  background: var(--lila-claro);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ---------- Elementos comunes ---------- */
+.title {
+  font-weight: 800;
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  line-height: 1.1;
+  color: var(--azul);
+  margin: 0 0 16px;
+  letter-spacing: -.5px;
+}
+
+.lead {
+  font-size: 1.05rem;
+  margin: 0 0 28px;
+}
+
+.tag {
+  display: inline-block;
+  font-weight: 700;
+  font-size: .85rem;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  background: var(--amarillo);
+  color: var(--azul);
+  padding: 6px 16px;
+  border-radius: 999px;
+  margin-bottom: 18px;
+}
+.tag--magenta { background: var(--magenta); color: var(--blanco); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  border: none;
+  border-radius: 999px;
+  padding: 14px 30px;
+  cursor: pointer;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.btn:hover { transform: translateY(-3px); }
+.btn--sm { padding: 9px 20px; font-size: .9rem; }
+.btn--yellow { background: var(--amarillo); color: var(--azul); box-shadow: 0 4px 0 #c9c11c; }
+.btn--red { background: var(--rojo); color: var(--blanco); box-shadow: 0 5px 0 #a8150f; }
+.btn[disabled] { cursor: not-allowed; opacity: .85; }
+.btn[disabled]:hover { transform: none; }
+
+/* Óvalos orgánicos (manual: "Juguemos con los óvalos")
+   El círculo de color va abajo y la foto "sale" por arriba.
+   .photo-clip recorta la parte de abajo de la foto con la
+   misma curva del círculo. */
+.blob {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  z-index: 0;
+}
+.blob--magenta { background: var(--magenta); }
+.blob--yellow  { background: var(--amarillo); }
+
+.photo-clip {
+  position: relative;
+  z-index: 1;
+  aspect-ratio: 1 / 1.3;
+  border-radius: 0 0 999px 999px;
+  overflow: hidden;
+}
+/* La foto va centrada y a su tamaño natural (sin estirar ni agrandar).
+   El ancho de cada una se ajusta con --foto-ancho. */
+.photo-clip {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+.photo-clip img {
+  width: var(--foto-ancho, 80%);
+  height: auto;
+  flex: none;
+}
+.photo-clip--songs    { --foto-ancho: 74%; }
+.photo-clip--download { --foto-ancho: 48%; }
+
+/* Olas divisorias */
+.wave {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 50px;
+  display: block;
+}
+.wave--bottom { bottom: -1px; }
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--azul);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, .15);
+}
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 68px;
+}
+.header__logo img { width: 86px; height: auto; margin-top: 6px; }
+
+.nav { display: none; }   /* en mobile solo logo + botón */
+
+/* =========================================================
+   HERO · CANCIÓN NUEVA
+   ========================================================= */
+.hero {
+  position: relative;
+  color: var(--blanco);
+  background:
+    radial-gradient(circle at 80% 10%, rgba(106, 221, 255, .25), transparent 45%),
+    linear-gradient(180deg, var(--noche) 0%, var(--azul) 100%);
+  padding: 48px 0 110px;
+  overflow: hidden;
+  scroll-margin-top: 68px;
+}
+
+/* cielo estrellado */
+.hero__stars {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(2px 2px at 8% 18%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 22% 64%, #fff 50%, transparent 51%),
+    radial-gradient(3px 3px at 35% 12%, var(--amarillo) 50%, transparent 51%),
+    radial-gradient(2px 2px at 48% 82%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 58% 30%, #fff 50%, transparent 51%),
+    radial-gradient(3px 3px at 70% 70%, var(--amarillo) 50%, transparent 51%),
+    radial-gradient(2px 2px at 84% 44%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 93% 86%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 14% 92%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 64% 6%, #fff 50%, transparent 51%);
+  opacity: .8;
+  animation: twinkle 4s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes twinkle { from { opacity: .45; } to { opacity: .95; } }
+
+.hero__shooting {
+  position: absolute;
+  top: 18px;
+  right: 6%;
+  width: 120px;
+  opacity: .95;
+  pointer-events: none;
+}
+
+.hero__inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  text-align: center;
+}
+
+.hero__title {
+  font-weight: 800;
+  font-size: clamp(2.2rem, 8.5vw, 4.4rem);
+  line-height: 1.02;
+  margin: 0 0 18px;
+  letter-spacing: -1px;
+  text-shadow: 0 4px 0 rgba(0, 0, 0, .18);
+}
+.hero__title span { color: var(--amarillo); }
+
+.hero__lead {
+  font-size: 1.05rem;
+  max-width: 520px;
+  margin: 0 auto 28px;
+  opacity: .92;
+}
+
+/* botones de plataformas */
+.platforms {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+.platform {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 12px 22px 12px 14px;
+  border-radius: 999px;
+  background: var(--blanco);
+  color: var(--azul);
+  transition: transform .2s ease, box-shadow .2s ease;
+  box-shadow: 0 5px 0 rgba(0, 0, 0, .2);
+}
+.platform:hover { transform: translateY(-3px); }
+.platform svg { width: 26px; height: 26px; }
+.platform--spotify svg { color: #1db954; }
+.platform--youtube svg { color: #fff; }
+.platform--youtube svg rect { fill: #ff0000; }
+.platform--youtube svg path { fill: #fff; }
+.platform--apple svg { color: #fa2d48; }
+
+/* tapa como reproductor */
+.hero__cover {
+  position: relative;
+  width: min(92%, 400px);
+  margin: 0 auto;
+}
+.player {
+  background: var(--blanco);
+  color: var(--azul);
+  border-radius: 28px;
+  padding: 14px 14px 18px;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, .35);
+  animation: float 5s ease-in-out infinite;
+  text-align: left;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+
+.player__art {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 18px;
+  overflow: hidden;
+}
+.player__art img { width: 100%; height: 100%; object-fit: cover; }
+
+/* botón play flotante sobre la tapa (abajo a la derecha, como en las apps) */
+.player__art-play {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  width: 58px;
+  height: 58px;
+  border: 3px solid var(--blanco);
+  border-radius: 50%;
+  background: var(--rojo);
+  color: var(--blanco);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .35);
+  transition: transform .2s ease;
+}
+.player__art-play:hover { transform: scale(1.08); }
+.player__art-play svg,
+.player__main svg { width: 26px; height: 26px; fill: currentColor; }
+
+/* íconos play / pausa según estado */
+.icon-pause { display: none; }
+.player.is-playing .icon-play { display: none; }
+.player.is-playing .icon-pause { display: block; }
+
+.player__info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 14px 4px 10px;
+}
+.player__meta { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.player__song {
+  font-weight: 700;
+  font-size: 1.02rem;
+}
+.player__artist { font-size: .88rem; color: var(--magenta); font-weight: 600; }
+
+/* ecualizador: se mueve solo cuando suena */
+.eq {
+  flex: none;
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 20px;
+}
+.eq i {
+  width: 4px;
+  height: 30%;
+  border-radius: 2px;
+  background: var(--magenta);
+}
+.player.is-playing .eq i { animation: eq .9s ease-in-out infinite alternate; }
+.player.is-playing .eq i:nth-child(2) { animation-delay: -.3s; }
+.player.is-playing .eq i:nth-child(3) { animation-delay: -.6s; }
+.player.is-playing .eq i:nth-child(4) { animation-delay: -.15s; }
+@keyframes eq { from { height: 20%; } to { height: 100%; } }
+
+.player__progress { margin: 0 4px; }
+.player__bar {
+  height: 6px;
+  border-radius: 6px;
+  background: rgba(1, 66, 150, .15);
+  cursor: pointer;
+  overflow: hidden;
+}
+.player__bar span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--azul), var(--celeste));
+  transition: width .1s linear;
+}
+.player__times {
+  display: flex;
+  justify-content: space-between;
+  font-size: .75rem;
+  color: #6b6a8a;
+  margin-top: 4px;
+}
+
+.player__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  margin-top: 4px;
+}
+.player__ctrl svg { width: 26px; height: 26px; fill: var(--azul); opacity: .55; display: block; }
+.player__main {
+  width: 60px;
+  height: 60px;
+  border: none;
+  border-radius: 50%;
+  background: var(--azul);
+  color: var(--blanco);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #002a63;
+  transition: transform .2s ease;
+}
+.player__main:hover { transform: translateY(-2px); }
+
+.cover__badge {
+  position: absolute;
+  top: -20px;
+  left: -16px;
+  z-index: 2;
+  width: 92px;
+  height: 92px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-weight: 800;
+  font-size: 1rem;
+  line-height: 1.05;
+  color: var(--blanco);
+  background: var(--rojo);
+  border: 4px solid var(--blanco);
+  border-radius: 55% 45% 50% 50% / 50% 55% 45% 50%;
+  transform: rotate(-10deg);
+  box-shadow: var(--sombra);
+}
+
+/* =========================================================
+   CANCIONES
+   ========================================================= */
+.songs {
+  position: relative;
+  background: var(--celeste);
+  padding: 40px 0 110px;
+  scroll-margin-top: 68px;
+}
+.songs__inner {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 32px;
+}
+
+.songs__photo {
+  position: relative;
+  width: min(78%, 340px);
+  margin: 0 auto;
+}
+
+.songs__text { text-align: center; }
+.songs__text .lead { color: var(--azul); max-width: 520px; margin-left: auto; margin-right: auto; }
+
+.channels {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  text-align: left;
+}
+.channel {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 18px 12px 12px;
+  background: var(--blanco);
+  border-radius: 20px;
+  text-decoration: none;
+  box-shadow: 0 5px 0 rgba(1, 66, 150, .25);
+  transition: transform .2s ease;
+}
+.channel:hover { transform: translateY(-3px); }
+.channel__icon {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.channel__icon svg { width: 26px; height: 26px; }
+.channel__icon--spotify { background: #1db954; }
+.channel__icon--youtube { background: #ff0000; }
+.channel__icon--apple   { background: #fa2d48; }
+.channel__icon--amazon  { background: #25d1da; }
+.channel__txt { display: flex; flex-direction: column; line-height: 1.25; flex: 1; }
+.channel__txt strong { color: var(--azul); font-weight: 700; font-size: 1.05rem; }
+.channel__txt small { color: #5b5a7a; font-size: .85rem; }
+.channel__arrow { font-weight: 800; font-size: 1.3rem; color: var(--magenta); }
+
+/* =========================================================
+   DESCARGABLE (MAQUETA)
+   ========================================================= */
+.download {
+  position: relative;
+  padding: 56px 0 80px;
+  scroll-margin-top: 68px;
+}
+.download__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+.download__card { text-align: center; }
+.download__card .lead { max-width: 520px; margin-left: auto; margin-right: auto; }
+
+.checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0 auto 30px;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+}
+.checklist li {
+  position: relative;
+  padding-left: 36px;
+  font-weight: 500;
+}
+.checklist li::before {
+  content: "★";
+  position: absolute;
+  left: 0;
+  top: -1px;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  font-size: .85rem;
+  color: var(--azul);
+  background: var(--amarillo);
+  border-radius: 50%;
+}
+
+/* hojas del descargable */
+.download__visual {
+  position: relative;
+  height: 350px;
+  max-width: 440px;
+  width: 100%;
+  margin: 0 auto;
+}
+.sheet {
+  position: absolute;
+  width: 210px;
+  height: 290px;
+  border-radius: 14px;
+  background: var(--blanco);
+  box-shadow: var(--sombra);
+}
+.sheet--back {
+  top: 34px;
+  left: 6%;
+  transform: rotate(-9deg);
+  background: var(--celeste);
+}
+.sheet--front {
+  top: 20px;
+  left: 14%;
+  transform: rotate(-3deg);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  border: 3px dashed rgba(1, 66, 150, .25);
+}
+.sheet--front img { width: 80px; }
+.sheet__title {
+  align-self: flex-start;
+  font-weight: 800;
+  color: var(--azul);
+  line-height: 1.1;
+  font-size: 1.1rem;
+}
+.sheet__lines {
+  width: 100%;
+  height: 90px;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 20px,
+    rgba(1, 66, 150, .2) 20px 22px
+  );
+}
+.sheet__crown { font-size: 2rem; margin-top: auto; }
+
+.download__photo {
+  position: absolute;
+  right: -2%;
+  bottom: 0;
+  width: 56%;
+  max-width: 250px;
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+.footer {
+  background: var(--azul);
+  color: var(--blanco);
+  padding: 48px 0 0;
+  border-bottom: 10px solid var(--rojo);
+}
+.footer__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  text-align: center;
+}
+.footer__logo { width: 140px; height: auto; }
+
+.footer__social {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.footer__social a {
+  text-decoration: none;
+  font-weight: 600;
+  font-size: .9rem;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 2px solid rgba(255, 255, 255, .5);
+  transition: background .2s ease, color .2s ease;
+}
+.footer__social a:hover { background: var(--blanco); color: var(--azul); }
+
+.footer__contact {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: .95rem;
+}
+.footer__contact a { text-decoration: none; }
+.footer__contact a:hover { text-decoration: underline; }
+
+.footer__copy {
+  width: 100%;
+  margin: 10px 0 0;
+  padding: 16px 0;
+  font-size: .8rem;
+  opacity: .7;
+  border-top: 1px solid rgba(255, 255, 255, .15);
+}
+
+/* =========================================================
+   TABLET · 768px – 1099px
+   ========================================================= */
+@media (min-width: 768px) {
+  .container { padding: 0 36px; }
+
+  .header__inner { height: 78px; }
+  .header__logo img { width: 100px; }
+  .nav {
+    display: flex;
+    gap: 26px;
+  }
+  .nav a {
+    color: var(--blanco);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: .95rem;
+    position: relative;
+  }
+  .nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--amarillo);
+    transition: width .25s ease;
+  }
+  .nav a:hover::after { width: 100%; }
+
+  .hero, .songs, .download { scroll-margin-top: 78px; }
+
+  .hero { padding: 64px 0 130px; }
+  .hero__shooting { width: 160px; }
+  .wave { height: 70px; }
+
+  .songs { padding: 56px 0 130px; }
+  .channels { grid-template-columns: 1fr 1fr; }
+
+  .download { padding: 72px 0 96px; }
+  .download__visual { height: 440px; }
+  .sheet { width: 230px; height: 315px; }
+}
+
+/* =========================================================
+   DESKTOP · 1100px en adelante
+   ========================================================= */
+@media (min-width: 1100px) {
+  .container { padding: 0 40px; }
+
+  .header__logo img { width: 108px; }
+
+  /* hero en dos columnas */
+  .hero { padding: 80px 0 150px; }
+  .hero__inner {
+    flex-direction: row;
+    align-items: center;
+    gap: 60px;
+    text-align: left;
+  }
+  .hero__text { flex: 1.1; }
+  .hero__lead { margin-left: 0; }
+  .platforms { justify-content: flex-start; }
+  .hero__cover { flex: 0 0 420px; width: 420px; margin: 0; }
+  .cover__badge { width: 108px; height: 108px; font-size: 1.15rem; top: -28px; left: -26px; }
+  .wave { height: 90px; }
+
+  /* canciones en dos columnas */
+  .songs { padding: 40px 0 150px; }
+  .songs__inner {
+    flex-direction: row;
+    align-items: center;
+    gap: 64px;
+  }
+  .songs__photo { flex: 0 0 380px; width: 380px; margin: 0; }
+  .songs__text { flex: 1; text-align: left; }
+  .songs__text .lead { margin-left: 0; }
+
+  /* descargable en dos columnas */
+  .download { padding: 90px 0 110px; }
+  .download__inner {
+    flex-direction: row;
+    align-items: center;
+    gap: 64px;
+  }
+  .download__card { flex: 1; text-align: left; }
+  .download__card .lead { margin-left: 0; }
+  .checklist { margin-left: 0; }
+  .download__visual { flex: 0 0 480px; height: 480px; margin: 0; }
+  .sheet { width: 250px; height: 340px; }
+  .download__photo { max-width: 290px; right: -6%; }
+
+  /* footer en fila */
+  .footer__inner {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    text-align: left;
+  }
+  .footer__social { justify-content: center; }
+  .footer__contact { text-align: right; }
+  .footer__copy { text-align: center; }
+}
+
+/* Accesibilidad: menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+  .hero__stars, .player, .eq i { animation: none !important; }
+  html { scroll-behavior: auto; }
+}

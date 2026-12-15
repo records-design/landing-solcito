@@ -141,7 +141,7 @@ a { color: inherit; }
   flex: none;
 }
 .photo-clip--songs    { --foto-ancho: 74%; }
-.photo-clip--download { --foto-ancho: 54%; }
+.photo-clip--download { --foto-ancho: 84%; }
 
 /* Olas divisorias */
 .wave {

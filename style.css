@@ -141,7 +141,14 @@ a { color: inherit; }
   flex: none;
 }
 .photo-clip--songs    { --foto-ancho: 74%; }
-.photo-clip--download { --foto-ancho: 84%; }
+/* En el descargable va de cuerpo entero: sin recorte, parada sobre el círculo */
+.photo-clip--download {
+  --foto-ancho: 72%;
+  aspect-ratio: 1 / 1.5;
+  align-items: flex-end;
+  border-radius: 0;
+  overflow: visible;
+}
 
 /* Olas divisorias */
 .wave {

@@ -141,7 +141,7 @@ a { color: inherit; }
   flex: none;
 }
 .photo-clip--songs    { --foto-ancho: 74%; }
-.photo-clip--download { --foto-ancho: 48%; }
+.photo-clip--download { --foto-ancho: 54%; }
 
 /* Olas divisorias */
 .wave {
@@ -756,8 +756,8 @@ a { color: inherit; }
   z-index: 2;
   right: -2%;
   bottom: 0;
-  width: 56%;
-  max-width: 250px;
+  width: 62%;
+  max-width: 290px;
 }
 
 /* =========================================================
@@ -907,7 +907,7 @@ a { color: inherit; }
   .checklist { margin-left: 0; }
   .lead-form, .downloads { margin-left: 0; }
   .download__visual { flex: 0 0 480px; height: 480px; margin: 0; }
-  .download__photo { max-width: 290px; right: -6%; }
+  .download__photo { max-width: 340px; right: -8%; }
 
   /* footer en fila */
   .footer__inner {

@@ -580,6 +580,110 @@ a { color: inherit; }
   border-radius: 50%;
 }
 
+/* formulario de mail */
+.lead-form {
+  max-width: 480px;
+  margin: 0 auto;
+  text-align: left;
+}
+.lead-form__label {
+  display: block;
+  font-weight: 700;
+  color: var(--azul);
+  margin-bottom: 8px;
+}
+.lead-form__row {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.lead-form__input {
+  flex: 1;
+  min-width: 0;
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 14px 22px;
+  border: 3px solid var(--azul);
+  border-radius: 999px;
+  background: var(--blanco);
+  color: var(--texto);
+  outline: none;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.lead-form__input:focus { box-shadow: 0 0 0 4px rgba(106, 221, 255, .6); }
+.lead-form__input.is-invalid { border-color: var(--rojo); }
+.lead-form__error {
+  margin: 10px 0 0;
+  color: var(--rojo);
+  font-weight: 600;
+  font-size: .92rem;
+}
+.lead-form__note {
+  margin: 12px 0 0;
+  font-size: .85rem;
+  opacity: .7;
+}
+
+/* descargas desbloqueadas */
+.downloads {
+  max-width: 480px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+  animation: dl-in .5s ease both;
+}
+.downloads[hidden], .lead-form[hidden] { display: none; }
+.downloads__thanks {
+  margin: 0 0 4px;
+  font-weight: 700;
+  color: var(--magenta);
+  font-size: 1.1rem;
+}
+.dl-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 18px 12px 12px;
+  background: var(--blanco);
+  border: 3px solid var(--azul);
+  border-radius: 20px;
+  text-decoration: none;
+  color: var(--texto);
+  box-shadow: 0 5px 0 var(--azul);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.dl-item:hover, .dl-item:focus-visible { transform: translateY(-3px); box-shadow: 0 8px 0 var(--azul); outline: none; }
+.dl-item__icon {
+  flex: 0 0 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  font-size: 1.4rem;
+  border-radius: 14px;
+}
+.dl-item__icon--yellow { background: var(--amarillo); }
+.dl-item__icon--magenta { background: var(--magenta); }
+.dl-item__icon--celeste { background: var(--celeste); }
+.dl-item__text { flex: 1; display: flex; flex-direction: column; line-height: 1.25; }
+.dl-item__text strong { color: var(--azul); }
+.dl-item__text small { font-size: .82rem; opacity: .7; }
+.dl-item__arrow {
+  flex: 0 0 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--rojo);
+  color: var(--blanco);
+  font-weight: 700;
+}
+@keyframes dl-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
 /* hojas del descargable */
 .download__visual {
   position: relative;
@@ -735,6 +839,7 @@ a { color: inherit; }
   .channels { grid-template-columns: 1fr 1fr; }
 
   .download { padding: 72px 0 96px; }
+  .lead-form__row { flex-direction: row; }
   .download__visual { height: 440px; }
   .sheet { width: 230px; height: 315px; }
 }
@@ -783,6 +888,7 @@ a { color: inherit; }
   .download__card { flex: 1; text-align: left; }
   .download__card .lead { margin-left: 0; }
   .checklist { margin-left: 0; }
+  .lead-form, .downloads { margin-left: 0; }
   .download__visual { flex: 0 0 480px; height: 480px; margin: 0; }
   .sheet { width: 250px; height: 340px; }
   .download__photo { max-width: 290px; right: -6%; }
@@ -801,7 +907,7 @@ a { color: inherit; }
 
 /* Accesibilidad: menos movimiento */
 @media (prefers-reduced-motion: reduce) {
-  .hero__stars, .player, .eq i { animation: none !important; }
+  .hero__stars, .player, .eq i, .downloads { animation: none !important; }
   .hero__meteors { display: none; }
   html { scroll-behavior: auto; }
 }

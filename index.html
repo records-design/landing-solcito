@@ -192,24 +192,52 @@
     <section class="download" id="descargable">
       <div class="container download__inner">
         <div class="download__card">
-          <span class="tag tag--magenta">Próximamente</span>
+          <span class="tag tag--magenta">¡Regalo gratis!</span>
           <h2 class="title">Descargable de Reyes</h2>
           <p class="lead">
-            Estoy preparando un regalo especial para que esperemos juntos a los Reyes Magos:
-            para imprimir, pintar y compartir en familia. ¡Muy pronto lo vas a poder descargar gratis!
+            Preparé un regalo especial para que esperemos juntos a los Reyes Magos.
+            Dejame tu mail y descargalo gratis para imprimir, pintar y cantar en familia.
           </p>
 
-          <!-- 📝 Contenido provisorio: ajustar cuando esté definido el descargable -->
           <ul class="checklist">
-            <li>Carta para escribirles a los Reyes Magos</li>
-            <li>Dibujos para colorear</li>
+            <li>Cuaderno de juegos</li>
             <li>La letra de mi canción para cantar juntos</li>
+            <li>Modelo de carta para los Reyes Magos</li>
           </ul>
 
-          <!-- 🔗 Cuando esté listo: cambiar por <a href="archivo.pdf" class="btn btn--red" download> -->
-          <button class="btn btn--red" type="button" disabled>
-            ⬇ Disponible muy pronto
-          </button>
+          <!-- ✉️ Formulario de mail.
+               Para guardar los mails, pegar en data-endpoint la URL de un servicio
+               (ej: Formspree https://formspree.io/f/xxxx). Si queda vacío, solo desbloquea las descargas. -->
+          <form class="lead-form" id="leadForm" data-endpoint="" novalidate>
+            <label class="lead-form__label" for="leadEmail">Tu mail</label>
+            <div class="lead-form__row">
+              <input class="lead-form__input" id="leadEmail" name="email" type="email"
+                     placeholder="tumail@ejemplo.com" autocomplete="email" required>
+              <button class="btn btn--red" type="submit">¡Quiero mi regalo!</button>
+            </div>
+            <p class="lead-form__error" id="leadError" role="alert" hidden>Revisá tu mail, parece que falta algo 🙂</p>
+            <p class="lead-form__note">Solo te voy a escribir para contarte novedades de mis canciones.</p>
+          </form>
+
+          <!-- 🔗 Reemplazar los href por los archivos reales cuando estén listos -->
+          <div class="downloads" id="downloads" hidden>
+            <p class="downloads__thanks">¡Gracias! Ya podés descargar tu regalo:</p>
+            <a class="dl-item" href="descargas/cuaderno-de-juegos.pdf" download>
+              <span class="dl-item__icon dl-item__icon--yellow">🧩</span>
+              <span class="dl-item__text"><strong>Cuaderno de juegos</strong><small>PDF para imprimir</small></span>
+              <span class="dl-item__arrow" aria-hidden="true">⬇</span>
+            </a>
+            <a class="dl-item" href="descargas/letra-los-reyes-hoy-seguro-llegaran.pdf" download>
+              <span class="dl-item__icon dl-item__icon--magenta">🎵</span>
+              <span class="dl-item__text"><strong>La letra de la canción</strong><small>PDF · Los Reyes hoy seguro llegarán</small></span>
+              <span class="dl-item__arrow" aria-hidden="true">⬇</span>
+            </a>
+            <a class="dl-item" href="descargas/carta-reyes-magos.pdf" download>
+              <span class="dl-item__icon dl-item__icon--celeste">✉️</span>
+              <span class="dl-item__text"><strong>Carta para los Reyes</strong><small>PDF para completar</small></span>
+              <span class="dl-item__arrow" aria-hidden="true">⬇</span>
+            </a>
+          </div>
         </div>
 
         <div class="download__visual">
@@ -320,6 +348,42 @@
         if (!hasAudio || !audio.duration) return;
         const r = bar.getBoundingClientRect();
         audio.currentTime = (e.clientX - r.left) / r.width * audio.duration;
+      });
+    })();
+
+    // ===== Descargable: mail -> descargas =====
+    (function () {
+      const form = document.getElementById('leadForm');
+      const input = document.getElementById('leadEmail');
+      const error = document.getElementById('leadError');
+      const list = document.getElementById('downloads');
+      if (!form) return;
+
+      function unlock() {
+        form.hidden = true;
+        list.hidden = false;
+      }
+      if (localStorage.getItem('solcitoMail')) unlock();
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const email = input.value.trim();
+        const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+        error.hidden = ok;
+        input.classList.toggle('is-invalid', !ok);
+        if (!ok) { input.focus(); return; }
+
+        const endpoint = form.dataset.endpoint;
+        if (endpoint) {
+          fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({ email: email, origen: 'Descargable de Reyes' })
+          }).catch(function () {});
+        }
+        try { localStorage.setItem('solcitoMail', '1'); } catch (err) {}
+        unlock();
+        list.querySelector('a').focus({ preventScroll: true });
       });
     })();
   </script>

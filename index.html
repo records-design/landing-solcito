@@ -365,8 +365,11 @@
         form.hidden = true;
         list.hidden = false;
       }
-      // Quien ya dejó su mail en este navegador ve las descargas directo
-      if (localStorage.getItem('solcitoMail')) unlock();
+      // Al recargar se vuelve a mostrar el formulario, con el último mail ya completado
+      try {
+        const guardado = localStorage.getItem('solcitoMail');
+        if (guardado && valido(guardado)) { input.value = guardado; button.disabled = false; }
+      } catch (err) {}
 
       // El botón se habilita solo cuando el mail es válido
       input.addEventListener('input', function () {
@@ -400,7 +403,7 @@
             });
           } catch (err) {}
         }
-        try { localStorage.setItem('solcitoMail', '1'); } catch (err) {}
+        try { localStorage.setItem('solcitoMail', email); } catch (err) {}
         unlock();
         list.querySelector('a').focus({ preventScroll: true });
       });

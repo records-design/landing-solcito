@@ -289,7 +289,18 @@ a { color: inherit; }
   letter-spacing: -1px;
   text-shadow: 0 4px 0 rgba(0, 0, 0, .18);
 }
-.hero__title span { color: var(--amarillo); }
+/* "seguro llegarán" en dorado, como el título de la tapa */
+.hero__title span {
+  color: #f4c430;  /* respaldo si el navegador no soporta el degradé */
+  background: linear-gradient(180deg, #fff1a8 0%, #f8d24a 38%, #e9a923 70%, #c9861a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  text-shadow: none;
+  filter: drop-shadow(0 4px 0 rgba(0, 0, 0, .22));
+}
 
 .hero__lead {
   font-size: 1.05rem;

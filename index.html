@@ -192,11 +192,11 @@
     <section class="download" id="descargable">
       <div class="container download__inner">
         <div class="download__card">
-          <span class="tag tag--magenta">¡Regalo gratis!</span>
+          <span class="tag tag--magenta">¡Regalo!</span>
           <h2 class="title">Descargable de Reyes</h2>
           <p class="lead">
             Preparé un regalo especial para que esperemos juntos a los Reyes Magos.
-            Dejame tu mail y descargalo gratis para imprimir, pintar y cantar en familia.
+            Es gratis, para imprimir, pintar y cantar en familia.
           </p>
 
           <ul class="checklist">
@@ -206,17 +206,17 @@
           </ul>
 
           <!-- ✉️ Formulario de mail.
-               Para guardar los mails, pegar en data-endpoint la URL de un servicio
-               (ej: Formspree https://formspree.io/f/xxxx). Si queda vacío, solo desbloquea las descargas. -->
+               Los mails se guardan en una planilla de Google Sheets.
+               Pegar en data-endpoint la URL de la "Aplicación web" de Apps Script
+               (termina en /exec). Si queda vacío, desbloquea las descargas pero NO guarda el mail. -->
           <form class="lead-form" id="leadForm" data-endpoint="" novalidate>
-            <label class="lead-form__label" for="leadEmail">Tu mail</label>
+            <label class="lead-form__label" for="leadEmail">Dejanos tu mail para descargar</label>
             <div class="lead-form__row">
               <input class="lead-form__input" id="leadEmail" name="email" type="email"
                      placeholder="tumail@ejemplo.com" autocomplete="email" required>
-              <button class="btn btn--red" type="submit">¡Quiero mi regalo!</button>
+              <button class="btn btn--red" id="leadSubmit" type="submit" disabled>⬇ Descargar</button>
             </div>
             <p class="lead-form__error" id="leadError" role="alert" hidden>Revisá tu mail, parece que falta algo 🙂</p>
-            <p class="lead-form__note">Solo te voy a escribir para contarte novedades de mis canciones.</p>
           </form>
 
           <!-- 🔗 Reemplazar los href por los archivos reales cuando estén listos -->
@@ -355,31 +355,50 @@
     (function () {
       const form = document.getElementById('leadForm');
       const input = document.getElementById('leadEmail');
+      const button = document.getElementById('leadSubmit');
       const error = document.getElementById('leadError');
       const list = document.getElementById('downloads');
       if (!form) return;
+      const valido = function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); };
 
       function unlock() {
         form.hidden = true;
         list.hidden = false;
       }
+      // Quien ya dejó su mail en este navegador ve las descargas directo
       if (localStorage.getItem('solcitoMail')) unlock();
 
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        const email = input.value.trim();
-        const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
-        error.hidden = ok;
-        input.classList.toggle('is-invalid', !ok);
-        if (!ok) { input.focus(); return; }
+      // El botón se habilita solo cuando el mail es válido
+      input.addEventListener('input', function () {
+        const ok = valido(input.value.trim());
+        button.disabled = !ok;
+        if (ok) { error.hidden = true; input.classList.remove('is-invalid'); }
+      });
+      input.addEventListener('blur', function () {
+        const v = input.value.trim();
+        const mal = v !== '' && !valido(v);
+        error.hidden = !mal;
+        input.classList.toggle('is-invalid', mal);
+      });
 
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const email = input.value.trim().toLowerCase();
+        if (!valido(email)) { error.hidden = false; input.focus(); return; }
+
+        button.disabled = true;
+        button.textContent = 'Enviando…';
+
+        // Guarda el mail en la planilla de Google (ver data-endpoint en el formulario)
         const endpoint = form.dataset.endpoint;
         if (endpoint) {
-          fetch(endpoint, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify({ email: email, origen: 'Descargable de Reyes' })
-          }).catch(function () {});
+          try {
+            await fetch(endpoint, {
+              method: 'POST',
+              mode: 'no-cors',
+              body: new URLSearchParams({ email: email, origen: 'Descargable de Reyes' })
+            });
+          } catch (err) {}
         }
         try { localStorage.setItem('solcitoMail', '1'); } catch (err) {}
         unlock();

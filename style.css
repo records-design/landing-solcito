@@ -610,6 +610,7 @@ a { color: inherit; }
   outline: none;
   transition: border-color .2s ease, box-shadow .2s ease;
 }
+.lead-form .btn[disabled] { opacity: .45; box-shadow: none; }
 .lead-form__input:focus { box-shadow: 0 0 0 4px rgba(106, 221, 255, .6); }
 .lead-form__input.is-invalid { border-color: var(--rojo); }
 .lead-form__error {

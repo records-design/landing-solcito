@@ -208,6 +208,55 @@ a { color: inherit; }
 }
 @keyframes twinkle { from { opacity: .45; } to { opacity: .95; } }
 
+/* estrellas fugaces animadas */
+.hero__meteors {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.hero__meteors span {
+  position: absolute;
+  top: var(--top);
+  left: var(--left);
+  width: var(--largo, 130px);
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), var(--color, #fff));
+  transform-origin: left center;
+  opacity: 0;
+  animation: meteor var(--dur, 7s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+/* la "cabeza" brillante de la estrella */
+.hero__meteors span::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  transform: translateY(-50%);
+  background: var(--color, #fff);
+  box-shadow: 0 0 10px 3px var(--color, #fff);
+}
+.hero__meteors span:nth-child(1) { --top: 4%;  --left: 72%; --delay: 0s;   --dur: 7s; }
+.hero__meteors span:nth-child(2) { --top: 12%; --left: 38%; --delay: 2.4s; --dur: 8s; --color: var(--amarillo); --largo: 160px; }
+.hero__meteors span:nth-child(3) { --top: -4%; --left: 95%; --delay: 4.1s; --dur: 6.5s; }
+.hero__meteors span:nth-child(4) { --top: 28%; --left: 88%; --delay: 5.6s; --dur: 9s; --largo: 100px; }
+.hero__meteors span:nth-child(5) { --top: 2%;  --left: 18%; --delay: 3.2s; --dur: 10s; --color: var(--amarillo); }
+.hero__meteors span:nth-child(6) { --top: 45%; --left: 60%; --delay: 7s;   --dur: 8.5s; --largo: 90px; }
+
+/* cruzan en diagonal hacia abajo a la izquierda y después descansan */
+@keyframes meteor {
+  0%   { transform: rotate(145deg) translateX(0);     opacity: 0; }
+  3%   { opacity: 1; }
+  18%  { opacity: 1; }
+  24%  { transform: rotate(145deg) translateX(650px); opacity: 0; }
+  100% { transform: rotate(145deg) translateX(650px); opacity: 0; }
+}
+
 .hero__shooting {
   position: absolute;
   top: 18px;
@@ -753,5 +802,6 @@ a { color: inherit; }
 /* Accesibilidad: menos movimiento */
 @media (prefers-reduced-motion: reduce) {
   .hero__stars, .player, .eq i { animation: none !important; }
+  .hero__meteors { display: none; }
   html { scroll-behavior: auto; }
 }

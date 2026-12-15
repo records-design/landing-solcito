@@ -824,6 +824,8 @@ a { color: inherit; }
   .nav {
     display: flex;
     gap: 26px;
+    margin-left: auto;   /* menú pegado al botón amarillo, a la derecha */
+    margin-right: 32px;
   }
   .nav a {
     color: var(--blanco);

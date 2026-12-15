@@ -184,25 +184,28 @@
       </div>
 
       <svg class="wave wave--bottom" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 55 C300 0 560 90 860 45 S1260 10 1440 50 V90 H0Z" fill="#fbfaff"/>
+        <path d="M0 55 C300 0 560 90 860 45 S1260 10 1440 50 V90 H0Z" fill="#fffbe2"/>
       </svg>
     </section>
 
     <!-- ===================== DESCARGABLE DE REYES (MAQUETA) ===================== -->
     <section class="download" id="descargable">
+      <div class="download__stars" aria-hidden="true">
+        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+      </div>
       <div class="container download__inner">
         <div class="download__card">
           <span class="tag tag--magenta">¡Regalo!</span>
           <h2 class="title">Descargable de Reyes</h2>
           <p class="lead">
-            Preparé un regalo especial para que esperemos juntos a los Reyes Magos.
-            Es gratis, para imprimir, pintar y cantar en familia.
+            Preparé un regalo especial para que esperemos juntos a los Reyes Magos:
+            para imprimir, pintar y cantar en familia.
           </p>
 
           <ul class="checklist">
-            <li>Cuaderno de juegos</li>
-            <li>La letra de mi canción para cantar juntos</li>
-            <li>Modelo de carta para los Reyes Magos</li>
+            <li>Cuaderno de juegos para colorear</li>
+            <li>Letra de la canción</li>
+            <li>Carta para los Reyes Magos</li>
           </ul>
 
           <!-- ✉️ Formulario de mail.
@@ -214,7 +217,10 @@
             <div class="lead-form__row">
               <input class="lead-form__input" id="leadEmail" name="email" type="email"
                      placeholder="tumail@ejemplo.com" autocomplete="email" required>
-              <button class="btn btn--red" id="leadSubmit" type="submit" disabled>⬇ Descargar</button>
+              <button class="btn btn--red lead-form__btn" id="leadSubmit" type="submit" disabled>
+                <span class="lead-form__btn-lock" aria-hidden="true">🔒</span><span class="lead-form__btn-go" aria-hidden="true">⬇</span>
+                <span class="lead-form__btn-text">Descargar</span>
+              </button>
             </div>
             <p class="lead-form__error" id="leadError" role="alert" hidden>Revisá tu mail, parece que falta algo 🙂</p>
           </form>
@@ -234,19 +240,17 @@
             </a>
             <a class="dl-item" href="descargas/carta-reyes-magos.pdf" download>
               <span class="dl-item__icon dl-item__icon--celeste">✉️</span>
-              <span class="dl-item__text"><strong>Carta para los Reyes</strong><small>PDF para completar</small></span>
+              <span class="dl-item__text"><strong>Carta para los Reyes Magos</strong><small>PDF para completar</small></span>
               <span class="dl-item__arrow" aria-hidden="true">⬇</span>
             </a>
           </div>
         </div>
 
         <div class="download__visual">
-          <div class="sheet sheet--back"></div>
-          <div class="sheet sheet--front">
-            <img src="imagenes/web/logo-solcito.webp" alt="" width="900" height="820" loading="lazy">
-            <span class="sheet__title">Queridos<br>Reyes Magos:</span>
-            <span class="sheet__lines" aria-hidden="true"></span>
-            <span class="sheet__crown" aria-hidden="true">👑</span>
+          <div class="covers">
+            <img class="cover-sheet cover-sheet--1" src="imagenes/web/tapa-letra-los-reyes-hoy-seguro-llegaran.webp" alt="Tapa de la letra de la canción" width="600" height="849" loading="lazy">
+            <img class="cover-sheet cover-sheet--2" src="imagenes/web/tapa-carta-reyes-magos.webp" alt="Tapa de la carta para los Reyes Magos" width="600" height="849" loading="lazy">
+            <img class="cover-sheet cover-sheet--3" src="imagenes/web/tapa-cuaderno-de-juegos.webp" alt="Tapa del cuaderno de juegos para colorear" width="600" height="849" loading="lazy">
           </div>
           <div class="download__photo">
             <div class="blob blob--yellow"></div>
@@ -390,7 +394,7 @@
         if (!valido(email)) { error.hidden = false; input.focus(); return; }
 
         button.disabled = true;
-        button.textContent = 'Enviando…';
+        button.querySelector('.lead-form__btn-text').textContent = 'Enviando…';
 
         // Guarda el mail en la planilla de Google (ver data-endpoint en el formulario)
         const endpoint = form.dataset.endpoint;

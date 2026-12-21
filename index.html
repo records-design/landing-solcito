@@ -78,7 +78,7 @@
         </div>
 
         <div class="hero__cover">
-          <!-- ===== Reproductor ===== -->
+          <!-- ===== Reproductor (solo de muestra: no reproduce nada) ===== -->
           <div class="player" id="player">
             <div class="player__art-wrap">
               <div class="player__art">
@@ -97,10 +97,10 @@
             </div>
 
             <div class="player__progress">
-              <div class="player__bar" id="playerBar"><span id="playerFill"></span></div>
+              <div class="player__bar"><span style="width: 35%"></span></div>
               <div class="player__times">
-                <span id="playerCurrent">0:00</span>
-                <span id="playerDuration"></span>
+                <span>1:04</span>
+                <span>3:02</span>
               </div>
             </div>
 
@@ -108,19 +108,13 @@
               <span class="player__ctrl" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="M17 6v12l-8.5-6z"/><rect x="6" y="6" width="2.2" height="12" rx="1"/></svg>
               </span>
-              <button class="player__main" type="button" aria-label="Reproducir la canción" data-play>
-                <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
-                <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>
-              </button>
+              <span class="player__main" aria-hidden="true">
+                <svg class="icon-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+              </span>
               <span class="player__ctrl" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="M7 6v12l8.5-6z"/><rect x="15.8" y="6" width="2.2" height="12" rx="1"/></svg>
               </span>
             </div>
-
-            <!-- 🎵 Para que suene de verdad: subir un MP3 (por ejemplo un adelanto de 30 s)
-                 a la carpeta audio/ con este nombre. Si el archivo no está, el play
-                 solo muestra la animación. -->
-            <audio id="playerAudio" src="audio/los-reyes-hoy-seguro-llegaran.mp3" preload="none"></audio>
           </div>
         </div>
       </div>
@@ -286,73 +280,6 @@
   </footer>
 
   <script>
-    /* ===== Reproductor de la tapa ===== */
-    (function () {
-      const player   = document.getElementById('player');
-      const audio    = document.getElementById('playerAudio');
-      const bar      = document.getElementById('playerBar');
-      const fill     = document.getElementById('playerFill');
-      const current  = document.getElementById('playerCurrent');
-      const duration = document.getElementById('playerDuration');
-      let hasAudio = true;
-      let fakeTimer = null;
-      let fakePos = 0;
-
-      const fmt = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
-
-      function setPlaying(on) {
-        player.classList.toggle('is-playing', on);
-        document.querySelectorAll('[data-play]').forEach(b =>
-          b.setAttribute('aria-label', on ? 'Pausar la canción' : 'Reproducir la canción'));
-      }
-
-      // Sin MP3: anima la barra para mostrar cómo se vería
-      function fakePlay(on) {
-        clearInterval(fakeTimer);
-        if (!on) return;
-        fakeTimer = setInterval(() => {
-          fakePos = (fakePos + 0.5) % 100;
-          fill.style.width = fakePos + '%';
-        }, 100);
-      }
-
-      function toggle() {
-        const playing = player.classList.contains('is-playing');
-        if (playing) {
-          hasAudio ? audio.pause() : fakePlay(false);
-          setPlaying(false);
-          return;
-        }
-        setPlaying(true);
-        if (hasAudio) {
-          audio.play().catch(() => { hasAudio = false; fakePlay(true); });
-        } else {
-          fakePlay(true);
-        }
-      }
-
-      document.querySelectorAll('[data-play]').forEach(b => b.addEventListener('click', toggle));
-
-      audio.addEventListener('error', () => {
-        hasAudio = false;
-        if (player.classList.contains('is-playing')) fakePlay(true);
-      });
-      audio.addEventListener('loadedmetadata', () => { duration.textContent = fmt(audio.duration); });
-      audio.addEventListener('timeupdate', () => {
-        if (!audio.duration) return;
-        fill.style.width = (audio.currentTime / audio.duration * 100) + '%';
-        current.textContent = fmt(audio.currentTime);
-      });
-      audio.addEventListener('ended', () => setPlaying(false));
-
-      // Click en la barra para adelantar
-      bar.addEventListener('click', e => {
-        if (!hasAudio || !audio.duration) return;
-        const r = bar.getBoundingClientRect();
-        audio.currentTime = (e.clientX - r.left) / r.width * audio.duration;
-      });
-    })();
-
     // ===== Descargable: mail -> descargas =====
     (function () {
       const form = document.getElementById('leadForm');

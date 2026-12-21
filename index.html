@@ -80,8 +80,12 @@
         <div class="hero__cover">
           <!-- ===== Reproductor ===== -->
           <div class="player" id="player">
-            <div class="player__art">
-              <img src="imagenes/web/tapa-reyes.webp" alt="Arte de tapa de la canción Los Reyes hoy seguro llegarán" width="1200" height="1200">
+            <div class="player__art-wrap">
+              <div class="player__art">
+                <img src="imagenes/web/tapa-reyes.webp" alt="Arte de tapa de la canción Los Reyes hoy seguro llegarán" width="1200" height="1200">
+              </div>
+              <!-- sello abajo a la derecha de la tapa, para no tapar el título -->
+              <span class="cover__badge">¡Ya<br>salió!</span>
             </div>
 
             <div class="player__info">
@@ -118,7 +122,6 @@
                  solo muestra la animación. -->
             <audio id="playerAudio" src="audio/los-reyes-hoy-seguro-llegaran.mp3" preload="none"></audio>
           </div>
-          <span class="cover__badge">¡Ya<br>salió!</span>
         </div>
       </div>
 

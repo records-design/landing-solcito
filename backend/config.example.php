@@ -39,12 +39,14 @@ return [
     // Panel /statics — acceso restringido
     // --------------------------------------------------------
     'panel' => [
-        'user' => 'admin',
-        // Se genera entrando a /statics/crear-clave.php
-        // Pegar acá el hash resultante (NO la contraseña en texto plano).
-        'password_hash' => 'PEGAR_HASH_DE_LA_CONTRASEÑA',
-        // Clave para firmar la sesión (cualquier string largo y random).
-        'session_secret' => 'CAMBIAR_POR_UN_STRING_LARGO_Y_RANDOM',
+        // Quiénes pueden entrar. El código de 'clave' se genera entrando a
+        // /statics/crear-clave.php (NUNCA poner la contraseña tal cual).
+        // 'mails' => true: además de ver los números, puede descargar los mails.
+        // Para sacar a alguien, borrar su renglón.
+        'usuarios' => [
+            'solcito'   => ['clave' => 'PEGAR_CODIGO_1', 'mails' => true],
+            'marketing' => ['clave' => 'PEGAR_CODIGO_2', 'mails' => false],
+        ],
         // Intentos de login fallidos antes de bloquear temporalmente una IP.
         'max_login_attempts' => 5,
         'lockout_minutes'    => 15,

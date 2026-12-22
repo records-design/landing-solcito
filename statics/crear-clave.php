@@ -1,13 +1,17 @@
 <?php
 /**
- * Ayuda para la instalación: convierte la contraseña elegida en el código que
- * va en backend/config.php ('password_hash'). No guarda ni envía nada.
- * Se desactiva sola cuando el panel ya tiene una clave cargada.
+ * Convierte una contraseña en el código que va en backend/config.php ('clave').
+ * No guarda ni envía nada. Es pública solo mientras nadie tenga clave cargada;
+ * después la puede usar únicamente quien ya entró con permiso para los mails.
  */
 require_once __DIR__ . '/../backend/config_loader.php';
-if (strpos((string) (load_config()['panel']['password_hash'] ?? ''), '$') === 0) {
-    http_response_code(404);
-    exit('El panel ya tiene una clave cargada.');
+$hayClave = false;
+foreach (load_config()['panel']['usuarios'] ?? [] as $u) {
+    $hayClave = $hayClave || strpos((string) ($u['clave'] ?? ''), '$') === 0;
+}
+if ($hayClave) {
+    require_once __DIR__ . '/auth.php';
+    if (!puede_mails()) { http_response_code(404); exit('Esta página ya no está disponible.'); }
 }
 $pass = (string) ($_POST['pass'] ?? '');
 $hash = strlen($pass) >= 10 ? password_hash($pass, PASSWORD_DEFAULT) : '';
@@ -19,5 +23,5 @@ $hash = strlen($pass) >= 10 ? password_hash($pass, PASSWORD_DEFAULT) : '';
 <h1>Crear clave del panel</h1>
 <form method="POST"><label for="p">Elegí una contraseña (mínimo 10 caracteres)</label>
 <input id="p" type="password" name="pass" minlength="10" required autocomplete="new-password"><button>Generar código</button></form>
-<?php if ($hash): ?><p>Copiá este código y pegalo en <b>backend/config.php</b>, en <b>password_hash</b>:</p><code><?= htmlspecialchars($hash, ENT_QUOTES) ?></code><?php endif; ?>
+<?php if ($hash): ?><p>Copiá este código y pegalo en <b>backend/config.php</b>, en la <b>clave</b> de ese usuario:</p><code><?= htmlspecialchars($hash, ENT_QUOTES) ?></code><?php endif; ?>
 </body></html>

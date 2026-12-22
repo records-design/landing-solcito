@@ -24,7 +24,9 @@ session_start();
 /** ¿La sesión actual está autenticada? */
 function is_logged_in()
 {
-    return !empty($_SESSION['panel_auth']) && $_SESSION['panel_auth'] === true;
+    global $PANEL_CFG;
+    // Si se lo borra de config.php, deja de entrar en el momento.
+    return !empty($_SESSION['panel_auth']) && usuario_cfg($_SESSION['panel_user'] ?? '', $PANEL_CFG) !== null;
 }
 
 /** Redirige al login si no hay sesión válida. */
@@ -62,13 +64,28 @@ function record_attempt($success)
         ->execute([$ipHint, gmdate('Y-m-d H:i:s'), $success ? 1 : 0]);
 }
 
+/** Un usuario sirve solo si ya tiene cargado el código de su clave. */
+function usuario_cfg($user, $cfg)
+{
+    $u = is_string($user) ? ($cfg['usuarios'][$user] ?? null) : null;
+    return is_array($u) && strpos((string) ($u['clave'] ?? ''), '$') === 0 ? $u : null;
+}
+
 /** Valida usuario + contraseña contra la config. */
 function check_credentials($user, $pass, $cfg)
 {
-    if (!hash_equals((string) $cfg['user'], (string) $user)) {
-        return false;
-    }
-    return password_verify((string) $pass, (string) $cfg['password_hash']);
+    $u = usuario_cfg($user, $cfg);
+    // Si el usuario no existe se verifica igual contra un código fijo, para que
+    // el tiempo de respuesta no delate qué usuarios existen.
+    $ok = password_verify(is_string($pass) ? $pass : '', $u['clave'] ?? '$2y$12$nUozFvWSO8iXpjgCZtrEJeEe2M08mfBbRdt3YRpY.l6wmOkOLdrx.');
+    return $u !== null && $ok;
+}
+
+/** ¿El usuario conectado puede descargar los mails? */
+function puede_mails()
+{
+    global $PANEL_CFG;
+    return is_logged_in() && !empty(usuario_cfg($_SESSION['panel_user'] ?? '', $PANEL_CFG)['mails']);
 }
 
 /** Celda segura para Excel: evita que un texto que empieza con = + - @ se ejecute como fórmula. */

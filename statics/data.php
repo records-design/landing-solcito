@@ -15,7 +15,8 @@ if (!is_logged_in()) { http_response_code(401); exit('{"error":"no auth"}'); }
 function visitas($nombre, $rango, $fSql, $fPar)
 {
     q("CREATE TEMPORARY TABLE $nombre AS
-       SELECT s.session_id, s.visitor_id, s.first_seen, s.ad_id, s.placement, s.device_type, s.country, s.country_code, s.city,
+       SELECT s.session_id, s.visitor_id, s.first_seen, s.ad_id, s.utm_campaign, s.adset_id,
+              EXISTS(SELECT 1 FROM sessions p WHERE p.visitor_id = s.visitor_id AND p.first_seen < s.first_seen) volvio, s.placement, s.device_type, s.country, s.country_code, s.city,
               " . FUENTE_SQL . " fuente, " . ES_PAUTA_SQL . " pauta,
               COALESCE(MAX(e.event_name='click'),0) clic,
               COALESCE(MAX(e.button REGEXP '^(spotify|youtube|apple|amazon)_'),0) escucho,
@@ -46,6 +47,32 @@ function por($expr, $limite = 50)
     return q("SELECT $expr nombre, " . SUMAS . " FROM v GROUP BY nombre ORDER BY visitas DESC, nombre LIMIT $limite");
 }
 
+/**
+ * Estado de la conexión con Meta. Nunca devuelve el token: solo si está cargado.
+ * El píxel del navegador se lee de config.js y el del servidor de config.php.
+ */
+function estado_meta($rango, $fSql, $fPar)
+{
+    $js = (string) @file_get_contents(__DIR__ . '/../config.js');
+    $web = preg_match("/^\\s*metaPixelId:\\s*['\"](\\d+)['\"]/m", $js, $m) ? $m[1] : '';
+    $cfg = load_config()['meta'] ?? [];
+    $srv = ctype_digit((string) ($cfg['pixel_id'] ?? '')) ? (string) $cfg['pixel_id'] : '';
+    $token = (string) ($cfg['access_token'] ?? '');
+    return [
+        'pixel_web' => $web,
+        'pixel_servidor' => $srv,
+        'servidor_activo' => !empty($cfg['enabled']) && $srv !== '' && $token !== '' && strpos($token, 'PEGAR') !== 0,
+        'modo_prueba' => !empty($cfg['test_event_code']),
+        'ultimo' => q("SELECT DATE_FORMAT(MAX(created_at) - INTERVAL " . HORAS_AR . " HOUR, '%d/%m %H:%i') u FROM events WHERE sent_to_meta = 1")[0]['u'],
+        'eventos' => q("SELECT CASE WHEN s.event_name='page_view' THEN 'PageView' WHEN s.event_name='lead' THEN 'Lead'
+                WHEN s.button LIKE 'descarga\\_%' THEN 'Descarga'
+                WHEN s.button REGEXP '^(spotify|youtube|apple|amazon)_' THEN 'EscucharCancion' ELSE 'ClicBoton' END nombre,
+                COUNT(*) total, SUM(s.sent_to_meta) enviados
+             FROM events s WHERE s.event_name <> 'engagement' AND s.created_at >= ? AND s.created_at < ? $fSql
+             GROUP BY nombre ORDER BY total DESC", array_merge($rango, $fPar)),
+    ];
+}
+
 $dias = (int) round((strtotime("$to UTC") - strtotime("$from UTC")) / 86400) + 1;
 $antesHasta = gmdate('Y-m-d', strtotime("$from UTC") - 86400);
 $antesDesde = gmdate('Y-m-d', strtotime("$from UTC") - $dias * 86400);
@@ -61,6 +88,11 @@ $out = [
     'antes' => totales('v_antes'),
     'dias' => q("SELECT DATE_FORMAT(first_seen - INTERVAL $h HOUR, '%Y-%m-%d') nombre, " . SUMAS . ' FROM v GROUP BY nombre ORDER BY nombre'),
     'horas' => q("SELECT HOUR(first_seen - INTERVAL $h HOUR) nombre, COUNT(*) visitas FROM v GROUP BY nombre ORDER BY nombre"),
+    'meta' => estado_meta(a_utc($from, $to), $fSql, $fPar),
+    'campanias' => q("SELECT COALESCE(NULLIF(utm_campaign,''),'(sin campaña)') nombre, " . SUMAS . ' FROM v WHERE pauta GROUP BY nombre ORDER BY visitas DESC LIMIT 30'),
+    'conjuntos' => q('SELECT adset_id nombre, ' . SUMAS . " FROM v WHERE adset_id IS NOT NULL AND adset_id <> '' GROUP BY adset_id ORDER BY visitas DESC LIMIT 30"),
+    'nuevos' => por("IF(volvio,'Ya habían entrado','Primera vez')"),
+    'semana' => q("SELECT WEEKDAY(first_seen - INTERVAL $h HOUR) nombre, " . SUMAS . ' FROM v GROUP BY nombre ORDER BY nombre'),
     'fuentes' => por('fuente'),
     'tipo' => por("IF(pauta,'Pauta','Orgánico')"),
     'dispositivos' => por("COALESCE(device_type,'?')"),

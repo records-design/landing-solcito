@@ -6,6 +6,7 @@ require_login();
 [$from, $to] = rango_pedido();
 $mails = ($_GET['que'] ?? 'mails') !== 'eventos';
 [$fSql, $fPar] = filtros('t');
+if ($mails && !puede_mails()) { http_response_code(403); exit('Tu usuario no puede descargar los mails.'); }
 $h = HORAS_AR;
 
 if ($mails) {

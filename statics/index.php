@@ -33,6 +33,8 @@ th,td{text-align:right;padding:7px 8px;border-bottom:1px solid var(--line);font-
 th{color:var(--muted);font-weight:500}th:first-child,td:first-child{text-align:left;white-space:normal;min-width:130px;overflow-wrap:anywhere}
 td small{color:var(--muted);margin-left:5px}tr.pocas{opacity:.62}
 .paso{margin:12px 0}.paso div:first-child{display:flex;justify-content:space-between;gap:12px}.riel{height:9px;border-radius:9px;background:#ffffff14;margin-top:5px;overflow:hidden}.riel i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--accent),var(--gold))}
+.estado{list-style:none;margin:0 0 14px;padding:0}.estado li{padding:7px 0;border-bottom:1px solid var(--line)}.estado .si::before{content:'✓ ';color:var(--ok);font-weight:700}.estado .no::before{content:'• ';color:var(--gold);font-weight:700}.estado .mal::before{content:'✕ ';color:var(--mal);font-weight:700}
+.copiar{display:flex;gap:8px;align-items:flex-start}.copiar code{flex:1;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:12px;overflow-wrap:anywhere}
 .columnas{display:flex;align-items:flex-end;gap:3px;height:180px;margin-top:14px}.columnas div{flex:1;min-width:2px;background:var(--accent);border-radius:3px 3px 0 0}.columnas div:hover{background:var(--gold)}
 .ejes{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:6px}
 #aviso{display:none;margin-bottom:14px;border-color:var(--mal)}
@@ -47,7 +49,7 @@ td small{color:var(--muted);margin-left:5px}tr.pocas{opacity:.62}
 <input type="date" id="from" aria-label="Desde"><input type="date" id="to" aria-label="Hasta">
 <select id="fuente" aria-label="Fuente"><option value="">Todas las fuentes</option></select>
 <select id="anuncio" aria-label="Anuncio"><option value="">Todos los anuncios</option></select>
-<a class="boton boton--oro" id="csvMails" href="#">Descargar mails</a><a class="boton" id="csvEventos" href="#">Descargar eventos</a>
+<?php if (puede_mails()): ?><a class="boton boton--oro" id="csvMails" href="#">Descargar mails</a><?php endif; ?><a class="boton" id="csvEventos" href="#">Descargar eventos</a>
 </div>
 <div class="panel" id="aviso" role="alert"></div>
 <p class="nota" id="comparado"></p>
@@ -56,9 +58,18 @@ td small{color:var(--muted);margin-left:5px}tr.pocas{opacity:.62}
 <div class="panel ancho"><h2>Visitas por día</h2><div class="columnas" id="dias"></div><div class="ejes" id="diasEje"></div></div>
 <div class="panel"><h2>Embudo</h2><p class="nota">De todas las visitas, cuántas llegaron a cada paso.</p><div id="embudo"></div></div>
 <div class="panel"><h2>Qué hicieron</h2><p class="nota">Visitas que tocaron cada cosa al menos una vez.</p><div id="acciones"></div></div>
+<div class="panel ancho"><h2>¿Sirve la pauta?</h2><p class="nota">Compara a quienes llegaron por anuncios con el resto. Escribí cuánto se gastó en estas mismas fechas (figura en Meta Ads) y calcula cuánto costó cada resultado.</p>
+<label>Inversión en estas fechas: $ <input type="number" id="gasto" min="0" step="any" inputmode="decimal" placeholder="0"></label><p class="nota" id="gastoNota" style="margin-top:10px"></p><div class="scroll" id="pauta"></div></div>
 <div class="panel ancho"><h2>Resultados por anuncio</h2><p class="nota">Aparecen los anuncios cuyo link lleva los parámetros de campaña.</p><div class="scroll" id="anuncios"></div></div>
+<div class="panel"><h2>Resultados por campaña</h2><p class="nota">Solo las visitas que llegaron por pauta.</p><div class="scroll" id="campanias"></div></div>
+<div class="panel"><h2>Resultados por conjunto de anuncios</h2><p class="nota">Se muestra el número de ID que usa Meta.</p><div class="scroll" id="conjuntos"></div></div>
+<div class="panel"><h2>Conexión con Meta</h2><p class="nota">Para que Meta sepa qué anuncios funcionan.</p><ul class="estado" id="metaEstado"></ul></div>
+<div class="panel"><h2>Eventos para Meta</h2><p class="nota">Registrados en la página y, de esos, cuántos confirmó Meta desde el servidor.</p><div class="scroll" id="metaEventos"></div></div>
+<div class="panel ancho"><h2>Parámetros de URL para los anuncios</h2><p class="nota">Pegar esta línea en cada anuncio de Meta, en “Parámetros de URL”. Sin esto, el panel no sabe qué anuncio trajo cada visita.</p><div class="copiar"><code id="params">utm_source={{site_source_name}}&amp;utm_medium=paid_social&amp;utm_campaign={{campaign.name}}&amp;utm_content={{ad.name}}&amp;campaign_id={{campaign.id}}&amp;adset_id={{adset.id}}&amp;ad_id={{ad.id}}&amp;placement={{placement}}</code><button id="copiar">Copiar</button></div></div>
 <div class="panel ancho"><h2>De dónde vienen</h2><p class="nota">En gris, las que tienen menos de 30 visitas: su porcentaje todavía no es confiable.</p><div class="scroll" id="fuentes"></div></div>
 <div class="panel"><h2>Pauta y orgánico</h2><div class="scroll" id="tipo"></div></div>
+<div class="panel"><h2>Nuevos y recurrentes</h2><div class="scroll" id="nuevos"></div></div>
+<div class="panel"><h2>Días de la semana</h2><div class="scroll" id="semana"></div></div>
 <div class="panel"><h2>Dispositivos</h2><div class="scroll" id="dispositivos"></div></div>
 <div class="panel"><h2>Ubicación del anuncio</h2><div class="scroll" id="ubicaciones"></div></div>
 <div class="panel"><h2>Clics por botón</h2><div class="scroll" id="botones"></div></div>
@@ -75,6 +86,7 @@ const el = (t, txt, c) => { const e = document.createElement(t); if (txt != null
 const NOMBRES = { directo: 'Directo / sin etiqueta', ig: 'Instagram', instagram: 'Instagram', fb: 'Facebook', facebook: 'Facebook', an: 'Audience Network', msg: 'Messenger', google: 'Google', tiktok: 'TikTok', mobile: 'Celular', desktop: 'Computadora', tablet: 'Tablet', '?': 'Sin dato',
   spotify_portada: 'Spotify (portada)', spotify_canciones: 'Spotify (canciones)', spotify_pie: 'Spotify (pie)', youtube_portada: 'YouTube (portada)', youtube_canciones: 'YouTube (canciones)', youtube_pie: 'YouTube (pie)',
   apple_canciones: 'Apple Music', amazon_canciones: 'Amazon Music', instagram_pie: 'Instagram', tiktok_pie: 'TikTok', descarga_cuaderno: 'Descargó el cuaderno', descarga_letra: 'Descargó la letra', descarga_carta: 'Descargó la carta',
+  PageView: 'Entró a la página (PageView)', EscucharCancion: 'Fue a escuchar (EscucharCancion)', Lead: 'Dejó el mail (Lead)', Descarga: 'Descargó (Descarga)', ClicBoton: 'Otros clics (ClicBoton)',
   menu_escuchala: 'Menú: ¡Escuchala!', menu_descargable: 'Menú: Descargable', web_soysolcito: 'www.soysolcito.com', contrataciones: 'Contrataciones', prensa: 'Prensa' };
 const lindo = n => Object.hasOwn(NOMBRES, n) ? NOMBRES[n] : n;
 const dia = s => s.split('-').reverse().slice(0, 2).join('/');
@@ -103,17 +115,30 @@ function opciones(id, lista) {
   const s = $(id); if (s.options.length > 1) return;
   lista.forEach(([v, t]) => { const o = el('option', t); o.value = v; s.append(o); });
 }
+// Pauta contra orgánico, con el costo de cada resultado si se carga la inversión.
+let datos = null;
+function pauta() {
+  if (!datos) return;
+  const vacio = { visitas: 0, escucho: 0, mail: 0, descargo: 0 }, de = n => datos.tipo.find(x => x.nombre === n) || vacio;
+  const p = de('Pauta'), o = de('Orgánico'), g = parseFloat($('gasto').value) || 0;
+  const plata = n => '$ ' + n.toLocaleString('es-AR', { maximumFractionDigits: n < 100 ? 2 : 0 });
+  tabla('pauta', [['Visitas', 'visitas'], ['Fueron a escuchar', 'escucho'], ['Dejaron el mail', 'mail'], ['Descargaron', 'descargo']], ['', 'Por pauta', 'Orgánico', 'Costo por resultado'],
+    ([n, k]) => [n, k === 'visitas' ? num(p[k]) : [num(p[k]), pct(p[k], p.visitas)], k === 'visitas' ? num(o[k]) : [num(o[k]), pct(o[k], o.visitas)], g > 0 && +p[k] ? plata(g / p[k]) : '–']);
+  const filtro = $('anuncio').value || $('fuente').value;
+  $('gastoNota').textContent = (filtro ? 'Hay un filtro puesto: escribí solo lo que se gastó en eso. ' : '') + (p.visitas < 100 ? 'Con menos de 100 visitas por pauta, todavía es pronto para sacar conclusiones.' : '');
+}
 let turno = 0;
 async function cargar() {
   const mio = ++turno, q = new URLSearchParams({ from: $('from').value, to: $('to').value });
   if ($('fuente').value) q.set('utm_source', $('fuente').value);
   if ($('anuncio').value) q.set('ad_id', $('anuncio').value);
-  $('csvMails').href = 'export.php?que=mails&' + q; $('csvEventos').href = 'export.php?que=eventos&' + q;
+  if ($('csvMails')) $('csvMails').href = 'export.php?que=mails&' + q; $('csvEventos').href = 'export.php?que=eventos&' + q;
   document.querySelectorAll('[data-d]').forEach(b => { const n = +b.dataset.d; b.setAttribute('aria-pressed', $('from').value === local(n) && $('to').value === local(n === 1 ? 1 : 0)); });
   let d;
   try { const r = await fetch('data.php?' + q); if (r.status === 401) return location.href = 'login.php'; if (!r.ok) throw 0; d = await r.json(); $('aviso').style.display = 'none'; }
   catch (e) { $('aviso').textContent = 'No se pudieron cargar los datos. Probá recargar la página.'; $('aviso').style.display = 'block'; return; }
   if (mio !== turno) return; // llegó una respuesta vieja
+  datos = d; pauta();
   const t = d.totales, a = d.antes;
   $('ahora').textContent = num(d.ahora);
   $('comparado').textContent = `Comparado con el período anterior (${dia(d.rango.antes_from)} al ${dia(d.rango.antes_to)}).`;
@@ -129,11 +154,29 @@ async function cargar() {
   barras('embudo', [['Entraron', t.visitas], ['Tocaron algo', t.clic], ['Dejaron el mail', t.mail], ['Descargaron', t.descargo]], t.visitas);
   barras('acciones', [['Spotify', t.spotify], ['YouTube', t.youtube], ['Cuaderno de juegos', t.cuaderno], ['Letra de la canción', t.letra], ['Carta a los Reyes', t.carta]], t.visitas);
   tabla('anuncios', d.anuncios, ['Anuncio', 'Campaña', 'Red', ...CAB.slice(1)], f => { const x = fila(f); return [x[0], f.campania || '–', lindo(f.fuente), ...x.slice(1)]; });
-  for (const [id, n] of [['fuentes', 'Fuente'], ['tipo', 'Tipo'], ['dispositivos', 'Dispositivo'], ['ubicaciones', 'Ubicación'], ['paises', 'País'], ['ciudades', 'Ciudad']]) tabla(id, d[id], [n, ...CAB.slice(1)], fila);
+  for (const [id, n] of [['campanias', 'Campaña'], ['conjuntos', 'Conjunto'], ['nuevos', 'Visitante'], ['fuentes', 'Fuente'], ['tipo', 'Tipo'], ['dispositivos', 'Dispositivo'], ['ubicaciones', 'Ubicación'], ['paises', 'País'], ['ciudades', 'Ciudad']]) tabla(id, d[id], [n, ...CAB.slice(1)], fila);
+  const DIAS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
+  tabla('semana', d.semana, ['Día', ...CAB.slice(1)], f => fila({ ...f, nombre: DIAS[f.nombre] }));
+  const m = d.meta, distintos = m.pixel_web && m.pixel_servidor && m.pixel_web !== m.pixel_servidor;
+  $('metaEstado').replaceChildren(...[
+    m.pixel_web ? ['si', 'Píxel cargado en la página: ' + m.pixel_web] : ['no', 'Falta el ID del píxel en config.js'],
+    m.servidor_activo ? ['si', 'Envío desde el servidor activado (Conversions API)'] : ['no', 'Falta activar el envío desde el servidor en config.php'],
+    distintos && ['mal', 'El píxel de la página y el del servidor son distintos: tienen que ser el mismo'],
+    m.modo_prueba && ['mal', 'Está en modo prueba: vaciar test_event_code antes de la pauta'],
+    m.ultimo ? ['si', 'Último evento confirmado por Meta: ' + m.ultimo] : ['no', 'Meta todavía no confirmó ningún evento del servidor'],
+  ].filter(Boolean).map(([c, t]) => el('li', t, c)));
+  tabla('metaEventos', m.eventos, ['Evento', 'Registrados', 'Confirmados'], f => [lindo(f.nombre), num(f.total), m.servidor_activo || +f.enviados ? [num(f.enviados), pct(f.enviados, f.total)] : '–']);
   tabla('botones', d.botones, ['Botón', 'Clics', 'Visitas'], f => [lindo(f.nombre), num(f.clics), num(f.visitas)]);
 }
-document.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { const n = +b.dataset.d; $('from').value = local(n); $('to').value = local(n === 1 ? 1 : 0); cargar(); });
-['from', 'to', 'fuente', 'anuncio'].forEach(i => $(i).onchange = cargar);
+document.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { const n = +b.dataset.d; $('from').value = local(n); $('to').value = local(n === 1 ? 1 : 0); $('gasto').value = ''; cargar(); });
+$('gasto').oninput = pauta;
+$('copiar').onclick = async () => {
+  try { await navigator.clipboard.writeText($('params').textContent); $('copiar').textContent = '¡Copiado!'; }
+  catch (e) { getSelection().selectAllChildren($('params')); $('copiar').textContent = 'Seleccionado: Cmd+C'; }
+  setTimeout(() => $('copiar').textContent = 'Copiar', 2500);
+};
+// Al cambiar fechas o filtros se borra la inversión: ya no corresponde a lo que se ve.
+['from', 'to', 'fuente', 'anuncio'].forEach(i => $(i).onchange = () => { $('gasto').value = ''; cargar(); });
 $('from').value = local(6); $('to').value = local(0); cargar(); setInterval(() => document.hidden || cargar(), 60000);
 </script>
 </body>

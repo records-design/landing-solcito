@@ -1,0 +1,19 @@
+# Solo track.php y subscribe.php deben ser accesibles por URL desde
+# el navegador (son los dos endpoints que llama el JS de la landing).
+# El resto (config, librerías, schema) queda bloqueado.
+
+<FilesMatch "\.(php)$">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "^(track\.php|subscribe\.php)$">
+    Require all granted
+</FilesMatch>
+
+# Bloquear explícitamente config y esquema por las dudas.
+<FilesMatch "^(config\.php|config\.example\.php|schema\.sql)$">
+    Require all denied
+</FilesMatch>
+
+# Evitar listado de directorio.
+Options -Indexes

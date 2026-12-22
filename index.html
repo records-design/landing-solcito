@@ -30,9 +30,9 @@
       </a>
       <nav class="nav" aria-label="Secciones">
      <a href="#canciones">Canciones</a>
-        <a href="#descargable">Descargable</a>
+        <a href="#descargable" data-track-button="menu_descargable">Descargable</a>
       </nav>
-      <a href="#nueva-cancion" class="btn btn--yellow btn--sm header__cta">¡Escuchala!</a>
+      <a href="#nueva-cancion" data-track-button="menu_escuchala" class="btn btn--yellow btn--sm header__cta">¡Escuchala!</a>
     </div>
   </header>
 
@@ -66,11 +66,11 @@
 
           <!-- 🔗 Reemplazar los "#" por los links reales de la canción -->
           <div class="platforms" aria-label="Escuchar la canción">
-            <a href="https://open.spotify.com/intl-es/album/4alpa8mmTravW7JutbxdYm" class="platform platform--spotify" target="_blank" rel="noopener">
+            <a href="https://open.spotify.com/intl-es/album/4alpa8mmTravW7JutbxdYm" data-track-button="spotify_portada" class="platform platform--spotify" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M6.5 9.3c3.8-1.1 8-.8 11.2 1M7 12.6c3-.8 6.4-.5 9.1.9M7.6 15.6c2.4-.6 4.9-.4 7 .7" stroke="#fff" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg>
               Spotify
             </a>
-            <a href="https://www.youtube.com/@solcito_" class="platform platform--youtube" target="_blank" rel="noopener">
+            <a href="https://www.youtube.com/@solcito_" data-track-button="youtube_portada" class="platform platform--youtube" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4.5" width="22" height="15" rx="5" fill="currentColor"/><path d="M10 9v6l5.2-3z" fill="#ff0000"/></svg>
               YouTube
             </a>
@@ -143,28 +143,28 @@
 
           <!-- 🔗 Reemplazar los "#" por los links a los perfiles de artista -->
           <div class="channels">
-            <a href="https://open.spotify.com/intl-es/album/4alpa8mmTravW7JutbxdYm" class="channel" target="_blank" rel="noopener">
+            <a href="https://open.spotify.com/intl-es/album/4alpa8mmTravW7JutbxdYm" data-track-button="spotify_canciones" class="channel" target="_blank" rel="noopener">
               <span class="channel__icon channel__icon--spotify">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9c4.4-1.3 9.4-1 13 1.2M5.6 12.8c3.6-1 7.6-.6 10.8 1.1M6.3 16.4c2.9-.7 5.8-.5 8.3.8" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
               </span>
               <span class="channel__txt"><strong>Spotify</strong><small>Escuchá mis canciones</small></span>
               <span class="channel__arrow" aria-hidden="true">→</span>
             </a>
-            <a href="https://www.youtube.com/@solcito_" class="channel" target="_blank" rel="noopener">
+            <a href="https://www.youtube.com/@solcito_" data-track-button="youtube_canciones" class="channel" target="_blank" rel="noopener">
               <span class="channel__icon channel__icon--youtube">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7v10l8.5-5z" fill="#fff"/></svg>
               </span>
               <span class="channel__txt"><strong>YouTube</strong><small>Mirá mis videos</small></span>
               <span class="channel__arrow" aria-hidden="true">→</span>
             </a>
-            <a href="#" class="channel" target="_blank" rel="noopener">
+            <a href="#" data-track-button="apple_canciones" class="channel" target="_blank" rel="noopener">
               <span class="channel__icon channel__icon--apple">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6.5l9-2v11" stroke="#fff" stroke-width="2" fill="none" stroke-linejoin="round"/><circle cx="7" cy="18" r="2.4" fill="#fff"/><circle cx="16" cy="15.5" r="2.4" fill="#fff"/></svg>
               </span>
               <span class="channel__txt"><strong>Apple Music</strong><small>Todas mis canciones</small></span>
               <span class="channel__arrow" aria-hidden="true">→</span>
             </a>
-            <a href="#" class="channel" target="_blank" rel="noopener">
+            <a href="#" data-track-button="amazon_canciones" class="channel" target="_blank" rel="noopener">
               <span class="channel__icon channel__icon--amazon">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5" stroke="#fff" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="2" fill="#fff"/></svg>
               </span>
@@ -220,17 +220,17 @@
           <!-- 🔗 Reemplazar los href por los archivos reales cuando estén listos -->
           <div class="downloads" id="downloads" hidden>
             <p class="downloads__thanks">¡Gracias! Ya podés descargar tu regalo:</p>
-            <a class="dl-item" href="descargas/cuaderno-de-juegos.pdf" download>
+            <a class="dl-item" href="descargas/cuaderno-de-juegos.pdf" download data-track-button="descarga_cuaderno">
               <span class="dl-item__icon dl-item__icon--yellow">🧩</span>
               <span class="dl-item__text"><strong>Cuaderno de juegos para colorear</strong><small>PDF para imprimir</small></span>
               <span class="dl-item__arrow" aria-hidden="true">⬇</span>
             </a>
-            <a class="dl-item" href="descargas/letra-de-la-cancion.pdf" download>
+            <a class="dl-item" href="descargas/letra-de-la-cancion.pdf" download data-track-button="descarga_letra">
               <span class="dl-item__icon dl-item__icon--magenta">🎵</span>
               <span class="dl-item__text"><strong>Letra de la canción</strong><small>PDF · Los Reyes hoy seguro llegarán</small></span>
               <span class="dl-item__arrow" aria-hidden="true">⬇</span>
             </a>
-            <a class="dl-item" href="descargas/carta-a-los-reyes.pdf" download>
+            <a class="dl-item" href="descargas/carta-a-los-reyes.pdf" download data-track-button="descarga_carta">
               <span class="dl-item__icon dl-item__icon--celeste">✉️</span>
               <span class="dl-item__text"><strong>Carta para los Reyes Magos</strong><small>PDF para completar</small></span>
               <span class="dl-item__arrow" aria-hidden="true">⬇</span>
@@ -263,22 +263,24 @@
 
       <!-- 🔗 Reemplazar los "#" por las redes reales -->
       <div class="footer__social">
-        <a href="#" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://www.youtube.com/@solcito_" target="_blank" rel="noopener">YouTube</a>
-        <a href="https://open.spotify.com/intl-es/album/4alpa8mmTravW7JutbxdYm" target="_blank" rel="noopener">Spotify</a>
-        <a href="#" target="_blank" rel="noopener">TikTok</a>
+        <a href="#" data-track-button="instagram_pie" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.youtube.com/@solcito_" data-track-button="youtube_pie" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://open.spotify.com/intl-es/album/4alpa8mmTravW7JutbxdYm" data-track-button="spotify_pie" target="_blank" rel="noopener">Spotify</a>
+        <a href="#" data-track-button="tiktok_pie" target="_blank" rel="noopener">TikTok</a>
       </div>
 
       <div class="footer__contact">
-        <a href="https://www.soysolcito.com" target="_blank" rel="noopener">www.soysolcito.com</a>
-        <span>Contrataciones: <a href="tel:+543516573313">3516 573313</a></span>
-        <span>Prensa: <a href="tel:+543515229676">351 5229676</a></span>
+        <a href="https://www.soysolcito.com" data-track-button="web_soysolcito" target="_blank" rel="noopener">www.soysolcito.com</a>
+        <span>Contrataciones: <a href="tel:+543516573313" data-track-button="contrataciones">3516 573313</a></span>
+        <span>Prensa: <a href="tel:+543515229676" data-track-button="prensa">351 5229676</a></span>
       </div>
 
       <p class="footer__copy">© 2026 Solcito · Todos los derechos reservados</p>
     </div>
   </footer>
 
+  <script src="config.js?v=1"></script>
+  <script src="tracking.js?v=1"></script>
   <script>
     // ===== Descargable: mail -> descargas =====
     (function () {
@@ -331,6 +333,22 @@
               body: new URLSearchParams({ email: email, origen: 'Descargable de Reyes' })
             });
           } catch (err) {}
+        }
+        // Guarda el mail en el panel de estadísticas y avisa a los píxeles (tracking.js)
+        const medicion = window.SolcitoTracking;
+        if (medicion) {
+          const corte = new AbortController();
+          const reloj = setTimeout(function () { corte.abort(); }, 5000);
+          try {
+            const r = await fetch(medicion.subscribeUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(Object.assign({ email: email }, medicion.context())),
+              signal: corte.signal
+            });
+            if (r.ok) medicion.lead();
+          } catch (err) {}
+          clearTimeout(reloj);
         }
         try { localStorage.setItem('solcitoMail', email); } catch (err) {}
         unlock();

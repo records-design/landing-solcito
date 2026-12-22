@@ -1,0 +1,80 @@
+<?php
+/**
+ * Datos del panel en JSON. Requiere sesión.
+ * data.php?from=YYYY-MM-DD&to=YYYY-MM-DD[&utm_source=...][&ad_id=...]
+ */
+require_once __DIR__ . '/lib.php';
+header('Content-Type: application/json; charset=utf-8');
+header('Cache-Control: no-store');
+if (!is_logged_in()) { http_response_code(401); exit('{"error":"no auth"}'); }
+
+[$from, $to] = rango_pedido();
+[$fSql, $fPar] = filtros('s');
+
+/** Una fila por visita, con lo que hizo cada una. Todo el panel sale de acá. */
+function visitas($nombre, $rango, $fSql, $fPar)
+{
+    q("CREATE TEMPORARY TABLE $nombre AS
+       SELECT s.session_id, s.visitor_id, s.first_seen, s.ad_id, s.placement, s.device_type, s.country, s.country_code, s.city,
+              " . FUENTE_SQL . " fuente, " . ES_PAUTA_SQL . " pauta,
+              COALESCE(MAX(e.event_name='click'),0) clic,
+              COALESCE(MAX(e.button REGEXP '^(spotify|youtube|apple|amazon)_'),0) escucho,
+              COALESCE(MAX(e.button LIKE 'spotify\\_%'),0) spotify,
+              COALESCE(MAX(e.button LIKE 'youtube\\_%'),0) youtube,
+              COALESCE(MAX(e.event_name='lead'),0) mail,
+              COALESCE(MAX(e.button LIKE 'descarga\\_%'),0) descargo,
+              COALESCE(MAX(e.button='descarga_cuaderno'),0) cuaderno,
+              COALESCE(MAX(e.button='descarga_letra'),0) letra,
+              COALESCE(MAX(e.button='descarga_carta'),0) carta,
+              MAX(CASE WHEN e.event_name='engagement' THEN e.dwell_ms END) tiempo
+       FROM sessions s LEFT JOIN events e ON e.session_id = s.session_id
+       WHERE s.first_seen >= ? AND s.first_seen < ? $fSql
+       GROUP BY s.session_id", array_merge($rango, $fPar));
+}
+const SUMAS = 'COUNT(*) visitas, COALESCE(SUM(escucho),0) escucho, COALESCE(SUM(mail),0) mail, COALESCE(SUM(descargo),0) descargo';
+
+function totales($t)
+{
+    // Tope de 30 min por visita: una pestaña olvidada no infla el promedio.
+    return q("SELECT " . SUMAS . ", COUNT(DISTINCT COALESCE(visitor_id, session_id)) personas,
+              COALESCE(SUM(clic),0) clic, COALESCE(SUM(spotify),0) spotify, COALESCE(SUM(youtube),0) youtube,
+              COALESCE(SUM(cuaderno),0) cuaderno, COALESCE(SUM(letra),0) letra, COALESCE(SUM(carta),0) carta,
+              ROUND(AVG(LEAST(tiempo, 1800000))/1000) segundos FROM $t")[0];
+}
+function por($expr, $limite = 50)
+{
+    return q("SELECT $expr nombre, " . SUMAS . " FROM v GROUP BY nombre ORDER BY visitas DESC, nombre LIMIT $limite");
+}
+
+$dias = (int) round((strtotime("$to UTC") - strtotime("$from UTC")) / 86400) + 1;
+$antesHasta = gmdate('Y-m-d', strtotime("$from UTC") - 86400);
+$antesDesde = gmdate('Y-m-d', strtotime("$from UTC") - $dias * 86400);
+
+visitas('v', a_utc($from, $to), $fSql, $fPar);
+visitas('v_antes', a_utc($antesDesde, $antesHasta), $fSql, $fPar);
+$h = HORAS_AR;
+
+$out = [
+    'rango' => ['from' => $from, 'to' => $to, 'antes_from' => $antesDesde, 'antes_to' => $antesHasta],
+    'ahora' => (int) q('SELECT COUNT(DISTINCT session_id) n FROM events WHERE created_at > ?', [gmdate('Y-m-d H:i:s', time() - 300)])[0]['n'],
+    'totales' => totales('v'),
+    'antes' => totales('v_antes'),
+    'dias' => q("SELECT DATE_FORMAT(first_seen - INTERVAL $h HOUR, '%Y-%m-%d') nombre, " . SUMAS . ' FROM v GROUP BY nombre ORDER BY nombre'),
+    'horas' => q("SELECT HOUR(first_seen - INTERVAL $h HOUR) nombre, COUNT(*) visitas FROM v GROUP BY nombre ORDER BY nombre"),
+    'fuentes' => por('fuente'),
+    'tipo' => por("IF(pauta,'Pauta','Orgánico')"),
+    'dispositivos' => por("COALESCE(device_type,'?')"),
+    'ubicaciones' => por("COALESCE(NULLIF(placement,''),'(sin dato)')", 15),
+    // Por código: el servicio de geolocalización a veces cambia el nombre del país.
+    'paises' => q("SELECT COALESCE(MIN(country),'(sin dato)') nombre, " . SUMAS . " FROM v GROUP BY COALESCE(country_code,'') ORDER BY visitas DESC LIMIT 15"),
+    'ciudades' => por("COALESCE(NULLIF(city,''),'(sin dato)')", 15),
+    'botones' => q('SELECT e.button nombre, COUNT(*) clics, COUNT(DISTINCT e.session_id) visitas FROM events e JOIN v ON v.session_id = e.session_id
+                    WHERE e.event_name = \'click\' AND e.button IS NOT NULL GROUP BY e.button ORDER BY clics DESC LIMIT 30'),
+    'anuncios' => q('SELECT v.ad_id, COALESCE(MAX(r.ad_name), v.ad_id) nombre, MAX(r.campaign_name) campania, v.fuente, ' . SUMAS . '
+                     FROM v LEFT JOIN ad_reference r ON r.ad_id = v.ad_id WHERE v.ad_id IS NOT NULL
+                     GROUP BY v.ad_id, v.fuente ORDER BY visitas DESC LIMIT 50'),
+    // Opciones de los selectores: siempre completas, aunque haya un filtro puesto.
+    'lista_fuentes' => array_column(q('SELECT ' . FUENTE_SQL . ' f, COUNT(*) n FROM sessions s GROUP BY f ORDER BY n DESC LIMIT 100'), 'f'),
+    'lista_anuncios' => q('SELECT ad_id, COALESCE(ad_name, ad_id) nombre FROM ad_reference ORDER BY updated_at DESC LIMIT 200'),
+];
+echo json_encode($out, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);

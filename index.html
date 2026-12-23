@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
@@ -208,7 +208,7 @@
             <label class="lead-form__label" for="leadEmail">Dejanos tu mail para descargar</label>
             <div class="lead-form__row">
               <input class="lead-form__input" id="leadEmail" name="email" type="email"
-                     placeholder="tumail@ejemplo.com" autocomplete="email" required>
+                     placeholder="mail@ejemplo.com" autocomplete="email" required>
               <button class="btn btn--red lead-form__btn" id="leadSubmit" type="submit" disabled>
                 <span class="lead-form__btn-lock" aria-hidden="true">🔒</span><span class="lead-form__btn-go" aria-hidden="true">⬇</span>
                 <span class="lead-form__btn-text">Descargar</span>
@@ -279,81 +279,62 @@
     </div>
   </footer>
 
-  <!-- ===================== POP-UP DEL REGALO =====================
-       Se abre solo al entrar. No aparece si la persona ya dejó su mail,
-       ni se repite en la misma visita si lo cerró. -->
+  <!-- ===================== POP-UP DEL REGALO ===================== -->
   <dialog class="popup" id="popup" aria-labelledby="popupTitulo">
-    <button class="popup__close" type="button" data-cerrar aria-label="Cerrar">✕</button>
-    <div class="popup__art">
-      <img src="imagenes/web/tapa-reyes.webp" alt="Solcito con un regalo en las manos, junto a los tres Reyes Magos y su camello" width="1200" height="1200">
-    </div>
-    <div class="popup__body">
-      <span class="popup__tag"><span aria-hidden="true">👑</span> ¡Regalo!</span>
-      <h2 class="popup__title" id="popupTitulo" tabindex="-1" autofocus>¡Tengo un regalo de Reyes para vos!</h2>
-      <ul class="popup__gifts">
-        <li><span aria-hidden="true">🧩</span>Cuaderno para colorear</li>
-        <li><span aria-hidden="true">🎵</span>Letra de la canción</li>
-        <li><span aria-hidden="true">✉️</span>Carta a los Reyes</li>
-      </ul>
-      <form class="lead-form" novalidate>
-        <label class="lead-form__label" for="popupEmail">Dejanos tu mail para descargar</label>
-        <div class="lead-form__row">
-          <input class="lead-form__input" id="popupEmail" name="email" type="email"
-                 placeholder="tumail@ejemplo.com" autocomplete="email" required>
-          <button class="btn btn--red lead-form__btn" type="submit" disabled>
-            <span class="lead-form__btn-lock" aria-hidden="true">🔒</span><span class="lead-form__btn-go" aria-hidden="true">⬇</span>
-            <span class="lead-form__btn-text">Descargar</span>
-          </button>
-        </div>
-        <p class="lead-form__error" role="alert" hidden>Revisá tu mail, parece que falta algo 🙂</p>
-      </form>
-      <div class="downloads" hidden>
-        <p class="downloads__thanks">¡Gracias! Ya podés descargar tu regalo:</p>
-        <a class="dl-item" href="descargas/cuaderno-de-juegos.pdf" download data-track-button="descarga_cuaderno">
-          <span class="dl-item__icon dl-item__icon--yellow">🧩</span>
-          <span class="dl-item__text"><strong>Cuaderno de juegos para colorear</strong><small>PDF para imprimir</small></span>
-          <span class="dl-item__arrow" aria-hidden="true">⬇</span>
-        </a>
-        <a class="dl-item" href="descargas/letra-de-la-cancion.pdf" download data-track-button="descarga_letra">
-          <span class="dl-item__icon dl-item__icon--magenta">🎵</span>
-          <span class="dl-item__text"><strong>Letra de la canción</strong><small>PDF · Los Reyes hoy seguro llegarán</small></span>
-          <span class="dl-item__arrow" aria-hidden="true">⬇</span>
-        </a>
-        <a class="dl-item" href="descargas/carta-a-los-reyes.pdf" download data-track-button="descarga_carta">
-          <span class="dl-item__icon dl-item__icon--celeste">✉️</span>
-          <span class="dl-item__text"><strong>Carta para los Reyes Magos</strong><small>PDF para completar</small></span>
-          <span class="dl-item__arrow" aria-hidden="true">⬇</span>
-        </a>
-      </div>
-      <button class="popup__later" type="button" data-cerrar>Ahora no, gracias</button>
-    </div>
+    <button class="popup__close" type="button" aria-label="Cerrar">✕</button>
+    <span class="popup__tag"><span aria-hidden="true">👑</span> ¡Regalo de Reyes!</span>
+    <img class="popup__img" src="imagenes/web/tapa-reyes.webp" alt="Solcito con un regalo en las manos, junto a los tres Reyes Magos y su camello" width="1200" height="1200">
+    <h2 class="popup__title" id="popupTitulo" tabindex="-1" autofocus>¡Tengo un regalo para vos!</h2>
+    <p class="popup__text">Un cuaderno para colorear, la letra de mi canción y la carta para los Reyes Magos.</p>
+    <button class="btn btn--red popup__go" type="button">¡Lo quiero!</button>
   </dialog>
 
   <script src="config.js?v=1"></script>
   <script src="tracking.js?v=1"></script>
   <script>
     // ===== Descargable: mail -> descargas =====
-    // El mismo formulario está en la sección y en el pop-up: al completar uno se habilitan los dos.
     (function () {
-      const popup = document.getElementById('popup');
-      const endpoint = document.getElementById('leadForm').dataset.endpoint;
+      const form = document.getElementById('leadForm');
+      const input = document.getElementById('leadEmail');
+      const button = document.getElementById('leadSubmit');
+      const error = document.getElementById('leadError');
+      const list = document.getElementById('downloads');
+      if (!form) return;
       const valido = function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); };
-      const lugares = [document.getElementById('descargable'), popup].map(function (lugar) {
-        return {
-          form: lugar.querySelector('.lead-form'),
-          input: lugar.querySelector('.lead-form__input'),
-          button: lugar.querySelector('.lead-form__btn'),
-          error: lugar.querySelector('.lead-form__error'),
-          list: lugar.querySelector('.downloads')
-        };
+
+      function unlock() {
+        form.hidden = true;
+        list.hidden = false;
+      }
+      // Al recargar se vuelve a mostrar el formulario, con el último mail ya completado
+      try {
+        const guardado = localStorage.getItem('solcitoMail');
+        if (guardado && valido(guardado)) { input.value = guardado; button.disabled = false; }
+      } catch (err) {}
+
+      // El botón se habilita solo cuando el mail es válido
+      input.addEventListener('input', function () {
+        const ok = valido(input.value.trim());
+        button.disabled = !ok;
+        if (ok) { error.hidden = true; input.classList.remove('is-invalid'); }
+      });
+      input.addEventListener('blur', function () {
+        const v = input.value.trim();
+        const mal = v !== '' && !valido(v);
+        error.hidden = !mal;
+        input.classList.toggle('is-invalid', mal);
       });
 
-      // Al recargar se vuelve a mostrar el formulario, con el último mail ya completado
-      let guardado = '';
-      try { guardado = localStorage.getItem('solcitoMail') || ''; } catch (err) {}
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const email = input.value.trim().toLowerCase();
+        if (!valido(email)) { error.hidden = false; input.focus(); return; }
 
-      async function guardarMail(email) {
+        button.disabled = true;
+        button.querySelector('.lead-form__btn-text').textContent = 'Enviando…';
+
         // Guarda el mail en la planilla de Google (ver data-endpoint en el formulario)
+        const endpoint = form.dataset.endpoint;
         if (endpoint) {
           try {
             await fetch(endpoint, {
@@ -380,54 +361,44 @@
           clearTimeout(reloj);
         }
         try { localStorage.setItem('solcitoMail', email); } catch (err) {}
-      }
-
-      lugares.forEach(function (l) {
-        if (valido(guardado)) { l.input.value = guardado; l.button.disabled = false; }
-
-        // El botón se habilita solo cuando el mail es válido
-        l.input.addEventListener('input', function () {
-          const ok = valido(l.input.value.trim());
-          l.button.disabled = !ok;
-          if (ok) { l.error.hidden = true; l.input.classList.remove('is-invalid'); }
-        });
-        l.input.addEventListener('blur', function () {
-          const v = l.input.value.trim();
-          const mal = v !== '' && !valido(v);
-          l.error.hidden = !mal;
-          l.input.classList.toggle('is-invalid', mal);
-        });
-
-        l.form.addEventListener('submit', async function (e) {
-          e.preventDefault();
-          const email = l.input.value.trim().toLowerCase();
-          if (!valido(email)) { l.error.hidden = false; l.input.focus(); return; }
-          l.button.disabled = true;
-          l.button.querySelector('.lead-form__btn-text').textContent = 'Enviando…';
-          await guardarMail(email);
-          lugares.forEach(function (x) { x.form.hidden = true; x.list.hidden = false; });
-          popup.classList.add('popup--listo');
-          popup.querySelector('.popup__later').textContent = 'Seguir mirando';
-          l.list.querySelector('a').focus({ preventScroll: true });
-        });
+        unlock();
+        list.querySelector('a').focus({ preventScroll: true });
       });
+    })();
 
-      // ===== Pop-up del regalo =====
+    // ===== Pop-up del regalo =====
+    // Se abre solo al entrar. "¡Lo quiero!" lleva al formulario de la sección.
+    // No aparece si ya dejó su mail, ni se repite en la misma visita.
+    (function () {
       const DEMORA = 1500; // milisegundos desde que se abre la página
-      if (!popup.showModal) return; // navegador muy viejo: queda la sección de siempre
+      const popup = document.getElementById('popup');
+      const seccion = document.getElementById('descargable');
+      const input = document.getElementById('leadEmail');
+      if (!popup || !popup.showModal) return;
+
       popup.addEventListener('click', function (e) {
-        // Cierra con los botones o tocando afuera
-        if (e.target === popup || e.target.closest('[data-cerrar]')) popup.close();
+        // Cierra con la X o tocando afuera
+        if (e.target === popup || e.target.closest('.popup__close')) popup.close();
       });
       popup.addEventListener('close', function () {
         try { sessionStorage.setItem('solcitoPopup', '1'); } catch (err) {}
       });
-      let cerrado = false;
-      try { cerrado = sessionStorage.getItem('solcitoPopup') === '1'; } catch (err) {}
-      if (cerrado || valido(guardado) || location.hash === '#descargable') return;
+      popup.querySelector('.popup__go').addEventListener('click', function () {
+        popup.close();
+        const form = document.getElementById('leadForm');
+        const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        (form.hidden ? seccion : form).scrollIntoView({ behavior: calmo ? 'auto' : 'smooth', block: 'center' });
+        if (!form.hidden) input.focus({ preventScroll: true });
+      });
+
+      let visto = false;
+      try { visto = sessionStorage.getItem('solcitoPopup') === '1' || !!localStorage.getItem('solcitoMail'); } catch (err) {}
+      if (visto || location.hash === '#descargable') return;
       setTimeout(function () {
-        // Si ya está usando el formulario de la sección, no lo interrumpe
-        if (lugares[0].input.value || document.activeElement === lugares[0].input || lugares[0].form.hidden) return;
+        // Si ya está viendo la sección del regalo o usando el formulario, no lo interrumpe
+        const r = seccion.getBoundingClientRect();
+        if (r.top < innerHeight * .6 && r.bottom > innerHeight * .4) return;
+        if (input.value || document.activeElement === input || document.getElementById('leadForm').hidden) return;
         popup.showModal();
       }, DEMORA);
     })();

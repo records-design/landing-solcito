@@ -913,127 +913,68 @@ a { color: inherit; }
 html:has(.popup[open]) { overflow: hidden; }
 .popup {
   --oro: #ffd34d;
-  width: min(460px, calc(100vw - 28px));
+  --e: radial-gradient(circle, var(--oro) 0 2px, transparent 2.6px);
+  --b: radial-gradient(circle, #fff 0 1.4px, transparent 2px);
+  width: min(340px, calc(100vw - 40px));
   max-height: calc(100dvh - 24px);
   margin: auto;
-  padding: 0;
-  border: 4px solid var(--oro);
-  border-radius: 30px;
-  background: linear-gradient(#0b2f7d, var(--noche) 60%, #06103a);
+  padding: 22px 22px 24px;
+  border: 3px solid var(--oro);
+  border-radius: 28px;
+  /* noche con estrellitas solo en los costados, para que no caigan sobre el texto */
+  background:
+    var(--e) 8% 16%, var(--b) 5% 34%, var(--e) 9% 52%, var(--b) 4% 74%, var(--e) 6% 92%,
+    var(--b) 93% 22%, var(--e) 95% 42%, var(--b) 91% 56%, var(--e) 96% 78%, var(--b) 94% 93%,
+    linear-gradient(#0b2f7d, var(--noche) 60%, #06103a);
+  background-size: 6px 6px, 6px 6px, 6px 6px, 6px 6px, 6px 6px, 6px 6px, 6px 6px, 6px 6px, 6px 6px, 6px 6px, auto;
+  background-repeat: no-repeat;
   color: var(--blanco);
+  text-align: center;
   overflow: hidden auto;
-  box-shadow: 0 0 0 6px rgba(255, 211, 77, .22), 0 24px 70px rgba(1, 10, 40, .6);
+  box-shadow: 0 0 0 5px rgba(255, 211, 77, .22), 0 24px 60px rgba(1, 10, 40, .6);
 }
-.popup[open] { animation: popup-in .5s cubic-bezier(.2, 1.3, .4, 1) both; }
-.popup::backdrop { background: rgba(5, 15, 51, .74); }
-@keyframes popup-in { from { opacity: 0; transform: translateY(30px) scale(.92); } }
+.popup[open] { animation: popup-in .45s cubic-bezier(.2, 1.3, .4, 1) both; }
+.popup::backdrop { background: rgba(5, 15, 51, .6); }
+@keyframes popup-in { from { opacity: 0; transform: translateY(24px) scale(.94); } }
 .popup__close {
   position: absolute;
-  top: 10px;
-  right: 10px;
-  z-index: 3;
+  top: 8px;
+  right: 8px;
   width: 44px;
   height: 44px;
   border: 0;
   border-radius: 50%;
-  background: var(--blanco);
-  color: var(--azul);
-  font-family: inherit;
-  font-size: 1.1rem;
-  font-weight: 700;
-  line-height: 1;
-  cursor: pointer;
-  box-shadow: 0 3px 10px rgba(1, 26, 80, .35);
-}
-/* arte de tapa completo, nunca recortado: se achica según el alto de la pantalla */
-.popup__art { padding: 16px 16px 0; }
-.popup__art img {
-  display: block;
-  width: clamp(130px, calc(100dvh - 452px), 250px);
-  height: auto;
-  margin: 0 auto;
-  border: 3px solid var(--oro);
-  border-radius: 18px;
-}
-.popup__body {
-  position: relative;
-  padding: 0 22px 12px;
-  text-align: center;
-  /* estrellitas solo en los costados, para que no caigan sobre el texto */
-  --e: radial-gradient(circle, var(--oro) 0 2px, transparent 2.6px);
-  --b: radial-gradient(circle, #fff 0 1.4px, transparent 2px);
-  background: var(--e) 4% 14px, var(--b) 7% 40px, var(--b) 93% 10px, var(--e) 96% 36px,
-    var(--b) 6px 24%, var(--e) 7px 47%, var(--b) 5px 72%, var(--e) 8px 93%,
-    var(--e) calc(100% - 7px) 20%, var(--b) calc(100% - 5px) 40%, var(--e) calc(100% - 6px) 66%, var(--b) calc(100% - 8px) 88%;
-  background-size: 6px 6px;
-  background-repeat: no-repeat;
-}
-.popup__tag {
-  position: relative;
-  display: none;
-  margin-top: 26px;
-  padding: 7px 20px;
-  border-radius: 999px;
-  background: var(--oro);
-  color: var(--noche);
-  font-weight: 800;
-  box-shadow: 0 4px 0 #c98f12;
-}
-
-.popup__tag span { margin-right: 4px; }
-.popup__title { margin: 14px 0 12px; color: var(--oro); font-size: 1.55rem; font-weight: 800; line-height: 1.15; text-wrap: balance; outline: none; }
-.popup__gifts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 0 16px; padding: 0; list-style: none; }
-.popup__gifts li {
-  padding: 8px 6px;
-  border-radius: 14px;
-  background: #fff6d6;
-  color: var(--azul);
-  font-size: .8rem;
-  font-weight: 600;
-  line-height: 1.2;
-}
-.popup__gifts span { display: block; margin-bottom: 3px; font-size: 1.35rem; }
-.popup .lead-form, .popup .downloads { margin-top: 0; text-align: left; }
-.popup .lead-form__label { color: var(--blanco); }
-.popup .lead-form__input { border-color: var(--oro); }
-.popup .lead-form__error { color: #ffc2c9; }
-.popup .downloads__thanks { color: var(--blanco); text-align: center; text-wrap: balance; }
-.popup .dl-item { color: var(--texto); }
-.popup__later {
-  margin-top: 8px;
-  padding: 10px 16px;
-  border: 0;
   background: none;
   color: var(--blanco);
   font-family: inherit;
-  font-size: .92rem;
-  font-weight: 600;
-  text-decoration: underline;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1;
   cursor: pointer;
 }
-.popup__close:focus-visible, .popup__later:focus-visible { outline: 3px solid var(--celeste); outline-offset: 2px; }
-.popup--listo .popup__gifts { display: none; }
-.popup--listo .popup__art { display: none; }
-.popup--listo .popup__tag { display: inline-block; }
-.popup--listo .popup__title { margin-bottom: 6px; }
-@media (max-height: 680px) {
-  .popup__art { padding-top: 10px; }
-  .popup__body { padding: 0 16px 6px; }
-  .popup__title { margin: 12px 0 8px; font-size: 1.3rem; }
-  .popup__gifts { margin-bottom: 10px; }
-  .popup__gifts li { font-size: .74rem; }
-  .popup__later { margin-top: 0; }
+.popup__close:focus-visible, .popup__go:focus-visible { outline: 3px solid var(--celeste); outline-offset: 2px; }
+.popup__tag {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: var(--oro);
+  color: var(--noche);
+  font-size: .85rem;
+  font-weight: 800;
+  box-shadow: 0 3px 0 #c98f12;
 }
-/* compu y tablet: la tapa a la izquierda y el formulario a la derecha */
-@media (min-width: 768px) {
-  .popup { width: min(860px, calc(100vw - 48px)); }
-  .popup[open] { display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
-  .popup__art, .popup--listo .popup__art { display: block; padding: 22px 0 22px 22px; }
-  .popup__art img { width: 100%; max-width: calc(100dvh - 90px); }
-  .popup__body { padding: 22px 26px 12px; }
-  .popup__tag { display: inline-block; margin-top: 0; }
-  .popup .lead-form__row { flex-direction: column; }
+.popup__img {
+  display: block;
+  width: min(190px, 34dvh);
+  height: auto;
+  margin: 18px auto 16px;
+  border: 3px solid var(--oro);
+  border-radius: 16px;
+  transform: rotate(-3deg);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, .4);
 }
+.popup__title { margin: 0 0 6px; color: var(--oro); font-size: 1.4rem; font-weight: 800; line-height: 1.15; text-wrap: balance; outline: none; }
+.popup__text { max-width: 270px; margin: 0 auto 16px; font-size: .92rem; line-height: 1.45; text-wrap: balance; }
 
 @media (prefers-reduced-motion: reduce) {
   .hero__stars, .player, .eq i, .downloads, .download__stars span, .lead-form__btn, .popup { animation: none !important; }

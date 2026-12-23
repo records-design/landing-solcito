@@ -945,14 +945,16 @@ html:has(.popup[open]) { overflow: hidden; }
   cursor: pointer;
   box-shadow: 0 3px 10px rgba(1, 26, 80, .35);
 }
-/* ilustración de la tapa, con el borde de abajo curvo y dorado */
-.popup__art {
-  height: clamp(170px, 27dvh, 226px);
-  overflow: hidden;
-  border-bottom: 4px solid var(--oro);
-  border-radius: 0 0 50% 50% / 0 0 34px 34px;
+/* arte de tapa completo, nunca recortado: se achica según el alto de la pantalla */
+.popup__art { padding: 16px 16px 0; }
+.popup__art img {
+  display: block;
+  width: clamp(130px, calc(100dvh - 452px), 250px);
+  height: auto;
+  margin: 0 auto;
+  border: 3px solid var(--oro);
+  border-radius: 18px;
 }
-.popup__art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
 .popup__body {
   position: relative;
   padding: 0 22px 12px;
@@ -960,7 +962,7 @@ html:has(.popup[open]) { overflow: hidden; }
   /* estrellitas solo en los costados, para que no caigan sobre el texto */
   --e: radial-gradient(circle, var(--oro) 0 2px, transparent 2.6px);
   --b: radial-gradient(circle, #fff 0 1.4px, transparent 2px);
-  background: var(--e) 12% 16px, var(--b) 21% 30px, var(--b) 80% 12px, var(--e) 90% 28px,
+  background: var(--e) 4% 14px, var(--b) 7% 40px, var(--b) 93% 10px, var(--e) 96% 36px,
     var(--b) 6px 24%, var(--e) 7px 47%, var(--b) 5px 72%, var(--e) 8px 93%,
     var(--e) calc(100% - 7px) 20%, var(--b) calc(100% - 5px) 40%, var(--e) calc(100% - 6px) 66%, var(--b) calc(100% - 8px) 88%;
   background-size: 6px 6px;
@@ -968,8 +970,8 @@ html:has(.popup[open]) { overflow: hidden; }
 }
 .popup__tag {
   position: relative;
-  display: inline-block;
-  margin-top: -20px;
+  display: none;
+  margin-top: 26px;
   padding: 7px 20px;
   border-radius: 999px;
   background: var(--oro);
@@ -979,7 +981,7 @@ html:has(.popup[open]) { overflow: hidden; }
 }
 
 .popup__tag span { margin-right: 4px; }
-.popup__title { margin: 16px 0 12px; color: var(--oro); font-size: 1.55rem; font-weight: 800; line-height: 1.15; text-wrap: balance; outline: none; }
+.popup__title { margin: 14px 0 12px; color: var(--oro); font-size: 1.55rem; font-weight: 800; line-height: 1.15; text-wrap: balance; outline: none; }
 .popup__gifts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 0 16px; padding: 0; list-style: none; }
 .popup__gifts li {
   padding: 8px 6px;
@@ -1011,15 +1013,26 @@ html:has(.popup[open]) { overflow: hidden; }
 }
 .popup__close:focus-visible, .popup__later:focus-visible { outline: 3px solid var(--celeste); outline-offset: 2px; }
 .popup--listo .popup__gifts { display: none; }
-.popup--listo .popup__art { height: 104px; }
+.popup--listo .popup__art { display: none; }
+.popup--listo .popup__tag { display: inline-block; }
 .popup--listo .popup__title { margin-bottom: 6px; }
 @media (max-height: 680px) {
-  .popup__art { height: 104px; }
+  .popup__art { padding-top: 10px; }
   .popup__body { padding: 0 16px 6px; }
   .popup__title { margin: 12px 0 8px; font-size: 1.3rem; }
   .popup__gifts { margin-bottom: 10px; }
   .popup__gifts li { font-size: .74rem; }
-  .popup__later { margin-top: 4px; }
+  .popup__later { margin-top: 0; }
+}
+/* compu y tablet: la tapa a la izquierda y el formulario a la derecha */
+@media (min-width: 768px) {
+  .popup { width: min(860px, calc(100vw - 48px)); }
+  .popup[open] { display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
+  .popup__art, .popup--listo .popup__art { display: block; padding: 22px 0 22px 22px; }
+  .popup__art img { width: 100%; max-width: calc(100dvh - 90px); }
+  .popup__body { padding: 22px 26px 12px; }
+  .popup__tag { display: inline-block; margin-top: 0; }
+  .popup .lead-form__row { flex-direction: column; }
 }
 
 @media (prefers-reduced-motion: reduce) {

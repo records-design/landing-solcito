@@ -8,7 +8,7 @@ const ANALYTICS_CONFIG = {
   endpoint: 'backend/track.php',
   subscribe: 'backend/subscribe.php',
 
-  metaPixelId: '',    // Instagram / Facebook, ej. '1234567890123456'
+  metaPixelId: '1831842111230062',  // Instagram / Facebook (Solcito Landing Page Reyes)
   googleId: '',       // Google Analytics, ej. 'G-XXXXXXXXXX'
   tiktokPixelId: '',  // TikTok, ej. 'CXXXXXXXXXXXXXXXXXXX'
 };

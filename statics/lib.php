@@ -52,3 +52,36 @@ function q($sql, $params = [])
     $st->execute($params);
     return $st->fetchAll();
 }
+
+/**
+ * Mails con sus filtros. La usan la lista y la descarga, así siempre coinciden.
+ * Sin fechas trae todos. "hizo" mira todas las visitas de esa misma persona.
+ */
+function mails_filtrados($columnas, $final = '')
+{
+    [$sql, $p] = filtros('t');
+    $desde = fecha($_GET['from'] ?? null, ''); $hasta = fecha($_GET['to'] ?? null, '');
+    if ($desde !== '') { $sql .= ' AND t.created_at >= ?'; $p[] = a_utc($desde, $desde)[0]; }
+    if ($hasta !== '') { $sql .= ' AND t.created_at < ?'; $p[] = a_utc($hasta, $hasta)[1]; }
+    $buscar = is_string($_GET['buscar'] ?? null) ? trim($_GET['buscar']) : '';
+    if ($buscar !== '') { $sql .= ' AND t.email LIKE ?'; $p[] = '%' . addcslashes($buscar, '%_\\') . '%'; }
+    $de = 'FROM sessions a JOIN sessions b ON b.visitor_id = a.visitor_id JOIN events e ON e.session_id = b.session_id WHERE a.session_id = t.session_id';
+    $hizo = ['cuaderno' => "e.button = 'descarga_cuaderno'", 'letra' => "e.button = 'descarga_letra'", 'carta' => "e.button = 'descarga_carta'",
+             'descargo' => "e.button LIKE 'descarga\\_%'", 'escucho' => "e.button REGEXP '^(spotify|youtube|apple|amazon)_'"];
+    $h = is_string($_GET['hizo'] ?? null) ? $_GET['hizo'] : '';
+    if ($h === 'nada') $sql .= " AND NOT EXISTS (SELECT 1 $de AND {$hizo['descargo']})";
+    elseif (isset($hizo[$h])) $sql .= " AND EXISTS (SELECT 1 $de AND {$hizo[$h]})";
+    $columnas = str_replace('{HIZO}', "(SELECT GROUP_CONCAT(DISTINCT e.button ORDER BY e.button SEPARATOR '|') $de AND ({$hizo['descargo']} OR {$hizo['escucho']}))", $columnas);
+    $st = db()->prepare("SELECT $columnas FROM subscribers t LEFT JOIN ad_reference r ON r.ad_id = t.ad_id WHERE 1=1 $sql $final");
+    $st->execute($p);
+    return $st;
+}
+
+/** 'descarga_carta|spotify_pie' -> 'Carta, Escuchó' */
+function hizo_texto($v)
+{
+    $n = ['descarga_cuaderno' => 'Cuaderno', 'descarga_letra' => 'Letra', 'descarga_carta' => 'Carta'];
+    $o = [];
+    foreach (array_filter(explode('|', (string) $v)) as $b) $o[$n[$b] ?? (strpos($b, 'descarga_') === 0 ? 'Otra descarga' : 'Escuchó')] = 1;
+    return implode(', ', array_keys($o));
+}

@@ -42,28 +42,28 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     body {
       margin: 0; min-height: 100vh;
       display: flex; align-items: center; justify-content: center;
-      background: #1a0f2e; color: #f4ecd8;
+      background: #050f33; color: #fbfaff;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
     }
     .card {
       width: 100%; max-width: 340px; padding: 32px;
-      background: #241638; border: 1px solid #3a2957; border-radius: 14px;
+      background: #0a1d5c; border: 1px solid #27418f; border-radius: 14px;
     }
     h1 { margin: 0 0 4px; font-size: 20px; }
-    p.sub { margin: 0 0 22px; font-size: 13px; color: #b3a4cc; }
-    label { display: block; font-size: 12px; margin: 14px 0 6px; color: #c9bce0; }
+    p.sub { margin: 0 0 22px; font-size: 13px; color: #c3d9f7; }
+    label { display: block; font-size: 12px; margin: 14px 0 6px; color: #c3d9f7; }
     input {
       width: 100%; padding: 11px 12px; border-radius: 8px;
-      border: 1px solid #4a3a6b; background: #1b1030; color: #f4ecd8; font-size: 15px;
+      border: 1px solid #4a6bc4; background: #050f33; color: #fbfaff; font-size: 15px;
     }
     button {
       width: 100%; margin-top: 22px; padding: 12px;
       border: 0; border-radius: 999px; cursor: pointer;
-      background: linear-gradient(135deg, #ffd76b, #ff9f43); color: #2b1a00;
+      background: #efe837; color: #0a1d5c;
       font-weight: 600; font-size: 15px;
     }
     .err { margin-top: 16px; padding: 10px 12px; border-radius: 8px;
-           background: #4a1d2b; color: #ffb3c1; font-size: 13px; }
+           background: #7a1230; color: #ffe3e8; font-size: 13px; }
   </style>
 </head>
 <body>

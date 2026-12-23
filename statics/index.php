@@ -9,7 +9,7 @@ require_login();
 <meta name="robots" content="noindex, nofollow">
 <title>Solcito · Estadísticas</title>
 <style>
-:root{--bg:#150c26;--card:#221338;--line:#3a2957;--text:#f4ecd8;--muted:#b3a4cc;--gold:#ffd76b;--accent:#a678ff;--ok:#48d17a;--mal:#ff7fa8}
+:root{--bg:#050f33;--card:#0a1d5c;--line:#27418f;--text:#fbfaff;--muted:#c3d9f7;--gold:#efe837;--accent:#6addff;--ok:#6ff0a4;--mal:#ffb0bd}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:16px 24px;border-bottom:1px solid var(--line)}
 h1{font-size:18px;margin:0}h2{font-size:15px;margin:0 0 4px}a{color:var(--muted)}
@@ -19,7 +19,7 @@ main{max-width:1200px;margin:0 auto;padding:20px 24px 60px}
 .controles{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
 input,select,button,.boton{font:inherit;font-size:13px;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 12px;text-decoration:none;max-width:100%}
 input{color-scheme:dark}button{cursor:pointer}button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
-.boton--oro{background:linear-gradient(135deg,#ffd76b,#ff9f43);color:#2b1a00;border:0;font-weight:600}
+.boton--oro{background:var(--gold);color:#0a1d5c;border:0;font-weight:600}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .nota{color:var(--muted);font-size:12.5px;margin:0 0 12px}
 .tarjetas{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin-bottom:16px}
@@ -37,6 +37,8 @@ td small{color:var(--muted);margin-left:5px}tr.pocas{opacity:.62}
 .copiar{display:flex;gap:8px;align-items:flex-start}.copiar code{flex:1;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:12px;overflow-wrap:anywhere}
 .columnas{display:flex;align-items:flex-end;gap:3px;height:180px;margin-top:14px}.columnas div{flex:1;min-width:2px;background:var(--accent);border-radius:3px 3px 0 0}.columnas div:hover{background:var(--gold)}
 .ejes{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:6px}
+::placeholder{color:var(--muted);opacity:1}
+.lista{max-height:460px;overflow:auto}
 #aviso{display:none;margin-bottom:14px;border-color:var(--mal)}
 </style>
 </head>
@@ -49,7 +51,7 @@ td small{color:var(--muted);margin-left:5px}tr.pocas{opacity:.62}
 <input type="date" id="from" aria-label="Desde"><input type="date" id="to" aria-label="Hasta">
 <select id="fuente" aria-label="Fuente"><option value="">Todas las fuentes</option></select>
 <select id="anuncio" aria-label="Anuncio"><option value="">Todos los anuncios</option></select>
-<?php if (puede_mails()): ?><a class="boton boton--oro" id="csvMails" href="#">Descargar mails</a><?php endif; ?><a class="boton" id="csvEventos" href="#">Descargar eventos</a>
+<?php if (puede_mails()): ?><a class="boton boton--oro" href="#mails">Ver mails</a><?php endif; ?><a class="boton" id="csvEventos" href="#">Descargar eventos</a>
 </div>
 <div class="panel" id="aviso" role="alert"></div>
 <p class="nota" id="comparado"></p>
@@ -58,8 +60,15 @@ td small{color:var(--muted);margin-left:5px}tr.pocas{opacity:.62}
 <div class="panel ancho"><h2>Visitas por día</h2><div class="columnas" id="dias"></div><div class="ejes" id="diasEje"></div></div>
 <div class="panel"><h2>Embudo</h2><p class="nota">De todas las visitas, cuántas llegaron a cada paso.</p><div id="embudo"></div></div>
 <div class="panel"><h2>Qué hicieron</h2><p class="nota">Visitas que tocaron cada cosa al menos una vez.</p><div id="acciones"></div></div>
-<div class="panel ancho"><h2>¿Sirve la pauta?</h2><p class="nota">Compara a quienes llegaron por anuncios con el resto. Escribí cuánto se gastó en estas mismas fechas (figura en Meta Ads) y calcula cuánto costó cada resultado.</p>
-<label>Inversión en estas fechas: $ <input type="number" id="gasto" min="0" step="any" inputmode="decimal" placeholder="0"></label><p class="nota" id="gastoNota" style="margin-top:10px"></p><div class="scroll" id="pauta"></div></div>
+<?php if (puede_mails()): ?><div class="panel ancho" id="mails"><h2>Mails</h2><p class="nota">Las personas que dejaron su mail. Tiene sus propios filtros: sin fechas, muestra todos. La descarga trae lo mismo que está filtrado y se abre con Excel.</p>
+<form class="controles" id="mFiltros">
+<input type="search" name="buscar" placeholder="Buscar mail" aria-label="Buscar mail">
+<label>Desde <input type="date" name="from"></label><label>Hasta <input type="date" name="to"></label>
+<select name="utm_source" id="mFuente" aria-label="Fuente"><option value="">Todas las fuentes</option></select>
+<select name="ad_id" id="mAnuncio" aria-label="Anuncio"><option value="">Todos los anuncios</option></select>
+<select name="hizo" aria-label="Qué hizo"><option value="">Todo lo que hicieron</option><option value="cuaderno">Descargó el cuaderno</option><option value="letra">Descargó la letra</option><option value="carta">Descargó la carta</option><option value="nada">No descargó nada</option><option value="escucho">Fue a escuchar</option></select>
+<button type="reset">Limpiar</button><a class="boton boton--oro" id="csvMails" href="export.php?que=mails">Descargar mails</a>
+</form><p class="nota" id="mTotal" role="status"></p><div class="scroll lista" id="mLista"></div></div><?php endif; ?>
 <div class="panel ancho"><h2>Resultados por anuncio</h2><p class="nota">Aparecen los anuncios cuyo link lleva los parámetros de campaña.</p><div class="scroll" id="anuncios"></div></div>
 <div class="panel"><h2>Resultados por campaña</h2><p class="nota">Solo las visitas que llegaron por pauta.</p><div class="scroll" id="campanias"></div></div>
 <div class="panel"><h2>Resultados por conjunto de anuncios</h2><p class="nota">Se muestra el número de ID que usa Meta.</p><div class="scroll" id="conjuntos"></div></div>
@@ -115,34 +124,22 @@ function opciones(id, lista) {
   const s = $(id); if (s.options.length > 1) return;
   lista.forEach(([v, t]) => { const o = el('option', t); o.value = v; s.append(o); });
 }
-// Pauta contra orgánico, con el costo de cada resultado si se carga la inversión.
-let datos = null;
-function pauta() {
-  if (!datos) return;
-  const vacio = { visitas: 0, escucho: 0, mail: 0, descargo: 0 }, de = n => datos.tipo.find(x => x.nombre === n) || vacio;
-  const p = de('Pauta'), o = de('Orgánico'), g = parseFloat($('gasto').value) || 0;
-  const plata = n => '$ ' + n.toLocaleString('es-AR', { maximumFractionDigits: n < 100 ? 2 : 0 });
-  tabla('pauta', [['Visitas', 'visitas'], ['Fueron a escuchar', 'escucho'], ['Dejaron el mail', 'mail'], ['Descargaron', 'descargo']], ['', 'Por pauta', 'Orgánico', 'Costo por resultado'],
-    ([n, k]) => [n, k === 'visitas' ? num(p[k]) : [num(p[k]), pct(p[k], p.visitas)], k === 'visitas' ? num(o[k]) : [num(o[k]), pct(o[k], o.visitas)], g > 0 && +p[k] ? plata(g / p[k]) : '–']);
-  const filtro = $('anuncio').value || $('fuente').value;
-  $('gastoNota').textContent = (filtro ? 'Hay un filtro puesto: escribí solo lo que se gastó en eso. ' : '') + (p.visitas < 100 ? 'Con menos de 100 visitas por pauta, todavía es pronto para sacar conclusiones.' : '');
-}
 let turno = 0;
 async function cargar() {
   const mio = ++turno, q = new URLSearchParams({ from: $('from').value, to: $('to').value });
   if ($('fuente').value) q.set('utm_source', $('fuente').value);
   if ($('anuncio').value) q.set('ad_id', $('anuncio').value);
-  if ($('csvMails')) $('csvMails').href = 'export.php?que=mails&' + q; $('csvEventos').href = 'export.php?que=eventos&' + q;
+  $('csvEventos').href = 'export.php?que=eventos&' + q;
   document.querySelectorAll('[data-d]').forEach(b => { const n = +b.dataset.d; b.setAttribute('aria-pressed', $('from').value === local(n) && $('to').value === local(n === 1 ? 1 : 0)); });
   let d;
   try { const r = await fetch('data.php?' + q); if (r.status === 401) return location.href = 'login.php'; if (!r.ok) throw 0; d = await r.json(); $('aviso').style.display = 'none'; }
   catch (e) { $('aviso').textContent = 'No se pudieron cargar los datos. Probá recargar la página.'; $('aviso').style.display = 'block'; return; }
   if (mio !== turno) return; // llegó una respuesta vieja
-  datos = d; pauta();
   const t = d.totales, a = d.antes;
   $('ahora').textContent = num(d.ahora);
   $('comparado').textContent = `Comparado con el período anterior (${dia(d.rango.antes_from)} al ${dia(d.rango.antes_to)}).`;
   opciones('fuente', d.lista_fuentes.map(f => [f, lindo(f)])); opciones('anuncio', d.lista_anuncios.map(x => [x.ad_id, x.nombre]));
+  if ($('mails')) { opciones('mFuente', d.lista_fuentes.map(f => [f, lindo(f)])); opciones('mAnuncio', d.lista_anuncios.map(x => [x.ad_id, x.nombre])); }
   const seg = s => s == null ? '–' : s >= 60 ? Math.floor(s / 60) + ' min ' + s % 60 + ' s' : s + ' s';
   $('tarjetas').replaceChildren(...[['Visitas', 'visitas'], ['Personas', 'personas'], ['Fueron a escuchar', 'escucho'], ['Dejaron el mail', 'mail'], ['Descargaron', 'descargo'], ['Tiempo promedio', 'segundos', seg]].map(([n, k, f]) => {
     const c = el('div', null, 'panel'), x = +t[k] || 0, y = +a[k] || 0, p = y ? Math.round((x - y) / y * 100) : null;
@@ -153,9 +150,10 @@ async function cargar() {
   const hs = Object.fromEntries(d.horas.map(x => [x.nombre, +x.visitas])); columnas('horas', [...Array(24).keys()].map(h => [h + ' h', hs[h] || 0]));
   barras('embudo', [['Entraron', t.visitas], ['Tocaron algo', t.clic], ['Dejaron el mail', t.mail], ['Descargaron', t.descargo]], t.visitas);
   barras('acciones', [['Spotify', t.spotify], ['YouTube', t.youtube], ['Cuaderno de juegos', t.cuaderno], ['Letra de la canción', t.letra], ['Carta a los Reyes', t.carta]], t.visitas);
-  tabla('anuncios', d.anuncios, ['Anuncio', 'Campaña', 'Red', ...CAB.slice(1)], f => { const x = fila(f); return [x[0], f.campania || '–', lindo(f.fuente), ...x.slice(1)]; });
   for (const [id, n] of [['campanias', 'Campaña'], ['conjuntos', 'Conjunto'], ['nuevos', 'Visitante'], ['fuentes', 'Fuente'], ['tipo', 'Tipo'], ['dispositivos', 'Dispositivo'], ['ubicaciones', 'Ubicación'], ['paises', 'País'], ['ciudades', 'Ciudad']]) tabla(id, d[id], [n, ...CAB.slice(1)], fila);
   const DIAS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
+  tabla('anuncios', d.anuncios, ['Anuncio', 'Campaña', 'Red', ...CAB.slice(1)], f => { const x = fila(f);
+    return [x[0], f.campania || '–', f.redes ? f.redes.split('|').map(lindo).join(' + ') : '–', ...x.slice(1)]; });
   tabla('semana', d.semana, ['Día', ...CAB.slice(1)], f => fila({ ...f, nombre: DIAS[f.nombre] }));
   const m = d.meta, distintos = m.pixel_web && m.pixel_servidor && m.pixel_web !== m.pixel_servidor;
   $('metaEstado').replaceChildren(...[
@@ -168,15 +166,32 @@ async function cargar() {
   tabla('metaEventos', m.eventos, ['Evento', 'Registrados', 'Confirmados'], f => [lindo(f.nombre), num(f.total), m.servidor_activo || +f.enviados ? [num(f.enviados), pct(f.enviados, f.total)] : '–']);
   tabla('botones', d.botones, ['Botón', 'Clics', 'Visitas'], f => [lindo(f.nombre), num(f.clics), num(f.visitas)]);
 }
-document.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { const n = +b.dataset.d; $('from').value = local(n); $('to').value = local(n === 1 ? 1 : 0); $('gasto').value = ''; cargar(); });
-$('gasto').oninput = pauta;
+document.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { const n = +b.dataset.d; $('from').value = local(n); $('to').value = local(n === 1 ? 1 : 0); cargar(); });
 $('copiar').onclick = async () => {
   try { await navigator.clipboard.writeText($('params').textContent); $('copiar').textContent = '¡Copiado!'; }
   catch (e) { getSelection().selectAllChildren($('params')); $('copiar').textContent = 'Seleccionado: Cmd+C'; }
   setTimeout(() => $('copiar').textContent = 'Copiar', 2500);
 };
-// Al cambiar fechas o filtros se borra la inversión: ya no corresponde a lo que se ve.
-['from', 'to', 'fuente', 'anuncio'].forEach(i => $(i).onchange = () => { $('gasto').value = ''; cargar(); });
+// Lista de mails (solo para usuarios con permiso).
+let turnoMails = 0, espera;
+async function mails() {
+  const mio = ++turnoMails, q = new URLSearchParams([...new FormData($('mFiltros'))].filter(x => x[1].trim()));
+  $('csvMails').href = 'export.php?que=mails&' + q;
+  let d;
+  try { const r = await fetch('mails.php?' + q); if (r.status === 401) return location.href = 'login.php'; if (!r.ok) throw 0; d = await r.json(); }
+  catch (e) { if (mio === turnoMails) { $('mLista').replaceChildren(); $('mTotal').textContent = 'No se pudieron cargar los mails.'; } return; }
+  if (mio !== turnoMails) return;
+  $('mTotal').textContent = num(d.total) + (d.total === 1 ? ' mail' : ' mails') + (d.total > d.filas.length ? '. Se ven los últimos ' + d.filas.length + '; la descarga los trae todos.' : '');
+  if (!d.total) return $('mLista').replaceChildren(el('p', 'No hay mails con esos filtros.', 'nota'));
+  tabla('mLista', d.filas, ['Mail', 'Fecha', 'Fuente', 'Anuncio', 'Qué hizo'], f => [f.email, f.fecha, lindo(f.fuente), f.anuncio || '–', f.hizo || '–']);
+}
+if ($('mails')) {
+  $('mFiltros').onsubmit = e => { e.preventDefault(); mails(); };
+  $('mFiltros').oninput = () => { clearTimeout(espera); espera = setTimeout(mails, 350); };
+  $('mFiltros').onreset = () => setTimeout(mails);
+  mails();
+}
+['from', 'to', 'fuente', 'anuncio'].forEach(i => $(i).onchange = cargar);
 $('from').value = local(6); $('to').value = local(0); cargar(); setInterval(() => document.hidden || cargar(), 60000);
 </script>
 </body>

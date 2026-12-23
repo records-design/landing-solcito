@@ -102,11 +102,11 @@ $out = [
     'ciudades' => por("COALESCE(NULLIF(city,''),'(sin dato)')", 15),
     'botones' => q('SELECT e.button nombre, COUNT(*) clics, COUNT(DISTINCT e.session_id) visitas FROM events e JOIN v ON v.session_id = e.session_id
                     WHERE e.event_name = \'click\' AND e.button IS NOT NULL GROUP BY e.button ORDER BY clics DESC LIMIT 30'),
-    'anuncios' => q('SELECT v.ad_id, COALESCE(MAX(r.ad_name), v.ad_id) nombre, MAX(r.campaign_name) campania, v.fuente, ' . SUMAS . '
+    'anuncios' => q('SELECT v.ad_id, COALESCE(MAX(r.ad_name), v.ad_id) nombre, MAX(r.campaign_name) campania, GROUP_CONCAT(DISTINCT v.fuente ORDER BY v.fuente SEPARATOR \'|\') redes, ' . SUMAS . '
                      FROM v LEFT JOIN ad_reference r ON r.ad_id = v.ad_id WHERE v.ad_id IS NOT NULL
-                     GROUP BY v.ad_id, v.fuente ORDER BY visitas DESC LIMIT 50'),
+                     GROUP BY v.ad_id ORDER BY visitas DESC LIMIT 50'),
     // Opciones de los selectores: siempre completas, aunque haya un filtro puesto.
     'lista_fuentes' => array_column(q('SELECT ' . FUENTE_SQL . ' f, COUNT(*) n FROM sessions s GROUP BY f ORDER BY n DESC LIMIT 100'), 'f'),
-    'lista_anuncios' => q('SELECT ad_id, COALESCE(ad_name, ad_id) nombre FROM ad_reference ORDER BY updated_at DESC LIMIT 200'),
+    'lista_anuncios' => q('SELECT s.ad_id, COALESCE(MAX(r.ad_name), s.ad_id) nombre FROM sessions s LEFT JOIN ad_reference r ON r.ad_id = s.ad_id WHERE s.ad_id IS NOT NULL GROUP BY s.ad_id ORDER BY MAX(s.first_seen) DESC LIMIT 200'),
 ];
 echo json_encode($out, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);

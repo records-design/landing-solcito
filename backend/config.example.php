@@ -29,7 +29,7 @@ return [
         'enabled'         => false, // poner true al completar los dos datos de abajo
         'pixel_id'        => 'PEGAR_PIXEL_O_DATASET_ID',
         'access_token'    => 'PEGAR_ACCESS_TOKEN_CAPI',
-        'api_version'     => 'v21.0',
+        'api_version'     => 'v27.0', // Meta vence las versiones viejas: revisar una vez por año
         // Código temporal para probar en Events Manager → Test Events.
         // Dejar vacío ('') en producción.
         'test_event_code' => '',

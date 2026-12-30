@@ -320,7 +320,8 @@ a { color: inherit; }
 /* agradecimiento a Footy, abajo del reproductor */
 .thanks {
   position: relative;
-  margin-top: 22px;
+  width: min(92%, 400px);
+  margin: -18px auto 0;   /* cerca del reproductor */
   padding: 18px 16px 16px;
   text-align: center;
   background: #052a6c;   /* azul apenas más oscuro que el fondo */
@@ -943,15 +944,18 @@ a { color: inherit; }
   /* hero en dos columnas */
   .hero { padding: 80px 0 150px; }
   .hero__inner {
-    flex-direction: row;
-    align-items: center;
-    gap: 60px;
+    display: grid;   /* izquierda: texto y agradecimiento · derecha: reproductor */
+    grid-template-columns: 1fr 420px;
+    grid-template-rows: auto auto;
+    align-content: center;
+    gap: 36px 60px;
     text-align: left;
   }
-  .hero__text { flex: 1.1; padding-bottom: 170px; }   /* centrado con la tarjeta, sin contar el agradecimiento de abajo */
+  .hero__text { align-self: end; }
+  .thanks { grid-area: 2 / 1; align-self: start; width: 420px; margin: 0; }
   .hero__lead { margin-left: 0; }
-  .platforms { justify-content: flex-start; }
-  .hero__cover { flex: 0 0 420px; width: 420px; margin: 0; }
+  .platforms { width: 420px; justify-content: center; }   /* centrados con la tarjeta de abajo */
+  .hero__cover { grid-area: 1 / 2 / 3 / 3; width: 420px; margin: 0; }
   .cover__badge { width: 108px; height: 108px; font-size: 1.15rem; right: -34px; }
   .wave { height: 90px; }
 
@@ -1076,4 +1080,9 @@ html:has(.popup[open]) { overflow: hidden; }
   .hero__stars, .player, .eq i, .thanks__steps i, .downloads, .download__stars span, .lead-form__btn, .popup { animation: none !important; }
   .hero__meteors { display: none; }
   html { scroll-behavior: auto; }
+}
+
+/* compus chicas: "seguro llegarán" en un solo renglón */
+@media (min-width: 1100px) and (max-width: 1199px) {
+  .hero__title { font-size: 4.1rem; }
 }

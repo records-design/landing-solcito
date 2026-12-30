@@ -67,7 +67,7 @@ function mails_filtrados($columnas, $final = '')
     if ($buscar !== '') { $sql .= ' AND t.email LIKE ?'; $p[] = '%' . addcslashes($buscar, '%_\\') . '%'; }
     $de = 'FROM sessions a JOIN sessions b ON b.visitor_id = a.visitor_id JOIN events e ON e.session_id = b.session_id WHERE a.session_id = t.session_id';
     $hizo = ['cuaderno' => "e.button = 'descarga_cuaderno'", 'letra' => "e.button = 'descarga_letra'", 'carta' => "e.button = 'descarga_carta'",
-             'descargo' => "e.button LIKE 'descarga\\_%'", 'escucho' => "e.button REGEXP '^(spotify|youtube|apple|amazon)_'"];
+             'descargo' => "e.button LIKE 'descarga\\_%'", 'escucho' => "e.button REGEXP '^(spotify|youtube|apple|amazon|cancion)_'"];
     $h = is_string($_GET['hizo'] ?? null) ? $_GET['hizo'] : '';
     if ($h === 'nada') $sql .= " AND NOT EXISTS (SELECT 1 $de AND {$hizo['descargo']})";
     elseif (isset($hizo[$h])) $sql .= " AND EXISTS (SELECT 1 $de AND {$hizo[$h]})";

@@ -28,7 +28,7 @@ function send_to_meta(array $event, array $meta)
         $eventName = 'Lead';                    // dejó el mail
     } elseif (strpos($button, 'descarga_') === 0) {
         $eventName = 'Descarga';
-    } elseif (preg_match('/^(spotify|youtube|apple|amazon)_/', $button)) {
+    } elseif (preg_match('/^(spotify|youtube|apple|amazon|cancion)_/', $button)) {
         $eventName = 'EscucharCancion';
     } else {
         $eventName = 'ClicBoton';

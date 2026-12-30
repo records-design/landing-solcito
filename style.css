@@ -353,14 +353,14 @@ a { color: inherit; }
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: var(--amarillo);
+  background: #1fa94c;  /* verde de tilde */
   box-shadow: 0 3px 8px rgba(0, 0, 0, .3);
   animation: list-check 10s var(--t) ease-out infinite backwards;
 }
 .reyes-list__check svg { display: block; width: 100%; height: 100%; }
 .reyes-list__check path {
   fill: none;
-  stroke: var(--azul);
+  stroke: var(--blanco);
   stroke-width: 3.2;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -440,6 +440,8 @@ a { color: inherit; }
 .player__art img { width: 100%; height: 100%; object-fit: cover; }
 
 .player__main svg { width: 26px; height: 26px; fill: currentColor; }
+.icon-pause, .is-playing .icon-play { display: none; }
+.is-playing .icon-pause { display: block; }
 
 
 .player__info {
@@ -470,6 +472,11 @@ a { color: inherit; }
   border-radius: 2px;
   background: var(--magenta);
 }
+.is-playing .eq i { animation: eq .8s ease-in-out infinite alternate; }
+.eq i:nth-child(2) { animation-delay: -.5s; }
+.eq i:nth-child(3) { animation-delay: -.2s; }
+.eq i:nth-child(4) { animation-delay: -.7s; }
+@keyframes eq { to { height: 100%; } }
 
 .player__progress { margin: 0 4px; }
 .player__bar {
@@ -506,6 +513,8 @@ a { color: inherit; }
   width: 60px;
   height: 60px;
   border: none;
+  padding: 0;
+  cursor: pointer;
   border-radius: 50%;
   background: var(--azul);
   color: var(--blanco);

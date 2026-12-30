@@ -208,7 +208,7 @@
     if (eventName === 'page_view') return 'PageView';
     if (eventName === 'lead') return 'Lead';
     if (b.indexOf('descarga_') === 0) return 'Descarga';
-    if (/^(spotify|youtube|apple|amazon)_/.test(b)) return 'EscucharCancion';
+    if (/^(spotify|youtube|apple|amazon|cancion)_/.test(b)) return 'EscucharCancion';
     return 'ClicBoton';
   }
 
@@ -314,5 +314,9 @@
     subscribeUrl: CFG.subscribe,
     context: function () { return { session_id: sessionId, campaign: campaign }; },
     lead: function () { send('lead', {}); },
+    // para acciones que no son un clic en un botón marcado (ej.: empezó a sonar la canción)
+    click: function (button) {
+      send('click', { button: button, dwell_ms: Math.max(0, Math.round(Date.now() - PAGE_LOAD_TS)) });
+    },
   };
 })();

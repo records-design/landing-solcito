@@ -19,7 +19,7 @@ function visitas($nombre, $rango, $fSql, $fPar)
               EXISTS(SELECT 1 FROM sessions p WHERE p.visitor_id = s.visitor_id AND p.first_seen < s.first_seen) volvio, s.placement, s.device_type, s.country, s.country_code, s.city,
               " . FUENTE_SQL . " fuente, " . ES_PAUTA_SQL . " pauta,
               COALESCE(MAX(e.event_name='click'),0) clic,
-              COALESCE(MAX(e.button REGEXP '^(spotify|youtube|apple|amazon)_'),0) escucho,
+              COALESCE(MAX(e.button REGEXP '^(spotify|youtube|apple|amazon|cancion)_'),0) escucho,
               COALESCE(MAX(e.button LIKE 'spotify\\_%'),0) spotify,
               COALESCE(MAX(e.button LIKE 'youtube\\_%'),0) youtube,
               COALESCE(MAX(e.event_name='lead'),0) mail,
@@ -66,7 +66,7 @@ function estado_meta($rango, $fSql, $fPar)
         'ultimo' => q("SELECT DATE_FORMAT(MAX(created_at) - INTERVAL " . HORAS_AR . " HOUR, '%d/%m %H:%i') u FROM events WHERE sent_to_meta = 1")[0]['u'],
         'eventos' => q("SELECT CASE WHEN s.event_name='page_view' THEN 'PageView' WHEN s.event_name='lead' THEN 'Lead'
                 WHEN s.button LIKE 'descarga\\_%' THEN 'Descarga'
-                WHEN s.button REGEXP '^(spotify|youtube|apple|amazon)_' THEN 'EscucharCancion' ELSE 'ClicBoton' END nombre,
+                WHEN s.button REGEXP '^(spotify|youtube|apple|amazon|cancion)_' THEN 'EscucharCancion' ELSE 'ClicBoton' END nombre,
                 COUNT(*) total, SUM(s.sent_to_meta) enviados
              FROM events s WHERE s.event_name <> 'engagement' AND s.created_at >= ? AND s.created_at < ? $fSql
              GROUP BY nombre ORDER BY total DESC", array_merge($rango, $fPar)),

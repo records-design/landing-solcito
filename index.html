@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=15">
+  <link rel="stylesheet" href="style.css?v=17">
 </head>
 <body>
 
@@ -66,7 +66,7 @@
 
           <!-- ===== Checklist de la noche de Reyes ===== -->
           <div class="reyes-list">
-            <p class="reyes-list__title" id="reyesListTitle">¿Tenés todo listo para los Reyes?</p>
+            <p class="reyes-list__title" id="reyesListTitle">¿Tenés todo listo?</p>
             <ul class="reyes-list__items" aria-labelledby="reyesListTitle">
               <li>
                 <span class="reyes-list__check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg></span>
@@ -100,7 +100,7 @@
         </div>
 
         <div class="hero__cover">
-          <!-- ===== Reproductor (el play abre la canción en Spotify) ===== -->
+          <!-- ===== Reproductor (el play hace sonar la canción acá mismo) ===== -->
           <div class="player" id="player">
             <div class="player__art-wrap">
               <div class="player__art">
@@ -119,20 +119,22 @@
             </div>
 
             <div class="player__progress">
-              <div class="player__bar"><span style="width: 35%"></span></div>
+              <div class="player__bar"><span id="playerBar"></span></div>
               <div class="player__times">
-                <span>0:52</span>
+                <span id="playerTime">0:00</span>
                 <span>2:28</span>
               </div>
             </div>
 
+            <audio id="playerAudio" src="audio/los-reyes-hoy-seguro-llegaran.mp3?v=1" preload="none"></audio>
             <div class="player__controls">
               <span class="player__ctrl" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="M17 6v12l-8.5-6z"/><rect x="6" y="6" width="2.2" height="12" rx="1"/></svg>
               </span>
-              <a class="player__main" href="https://open.spotify.com/track/7ltCBZBeb98ML1MuiWYafH" data-track-button="spotify_reproductor" target="_blank" rel="noopener" aria-label="Escuchar Los Reyes hoy seguro llegarán en Spotify">
+              <button class="player__main" id="playerBtn" type="button" aria-label="Escuchar la canción">
                 <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
-              </a>
+                <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5.5" width="3.6" height="13" rx="1"/><rect x="13.4" y="5.5" width="3.6" height="13" rx="1"/></svg>
+              </button>
               <span class="player__ctrl" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="M7 6v12l8.5-6z"/><rect x="15.8" y="6" width="2.2" height="12" rx="1"/></svg>
               </span>
@@ -319,7 +321,7 @@
   </dialog>
 
   <script src="config.js?v=2"></script>
-  <script src="tracking.js?v=1"></script>
+  <script src="tracking.js?v=2"></script>
   <script>
     // ===== Descargable: mail -> descargas =====
     (function () {
@@ -393,6 +395,40 @@
         unlock();
         list.querySelector('a').focus({ preventScroll: true });
       });
+    })();
+
+    // ===== Reproductor de la canción =====
+    (function () {
+      const player = document.getElementById('player');
+      const audio = document.getElementById('playerAudio');
+      const boton = document.getElementById('playerBtn');
+      const barra = document.getElementById('playerBar');
+      const tiempo = document.getElementById('playerTime');
+      if (!audio || !boton) return;
+      let contado = false; // la escucha se cuenta una sola vez por visita
+
+      function estado(suena) {
+        player.classList.toggle('is-playing', suena);
+        boton.setAttribute('aria-label', suena ? 'Pausar la canción' : 'Escuchar la canción');
+      }
+      function avance() {
+        const t = audio.currentTime;
+        barra.style.width = (audio.duration ? t / audio.duration * 100 : 0) + '%';
+        tiempo.textContent = Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
+      }
+      boton.addEventListener('click', function () {
+        if (audio.paused) audio.play().catch(function () { estado(false); });
+        else audio.pause();
+      });
+      audio.addEventListener('play', function () { estado(true); });
+      audio.addEventListener('pause', function () { estado(false); });
+      audio.addEventListener('playing', function () {
+        if (contado || !window.SolcitoTracking || !window.SolcitoTracking.click) return;
+        contado = true;
+        window.SolcitoTracking.click('cancion_reproductor');
+      });
+      audio.addEventListener('timeupdate', avance);
+      audio.addEventListener('ended', function () { audio.currentTime = 0; avance(); });
     })();
 
     // ===== Pop-up del regalo =====

@@ -866,6 +866,11 @@ a { color: inherit; }
   transition: background .2s ease, color .2s ease;
 }
 .footer__social a:hover { background: var(--blanco); color: var(--azul); }
+/* celular: las cuatro redes en una sola línea */
+@media (max-width: 479px) {
+  .footer__social { flex-wrap: nowrap; gap: 6px; width: 100%; }
+  .footer__social a { flex: 1 1 auto; padding: 10px 4px; font-size: clamp(.66rem, 3.3vw, .85rem); white-space: nowrap; }
+}
 
 .footer__contact {
   display: flex;

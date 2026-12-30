@@ -68,6 +68,8 @@ a { color: inherit; }
   font-size: 1.05rem;
   margin: 0 0 28px;
 }
+/* renglones parejos, sin una palabra suelta al final */
+.lead, .hero__lead { text-wrap: balance; }
 
 .tag {
   display: inline-block;
@@ -632,6 +634,15 @@ a { color: inherit; }
 .download__stars span:nth-child(4) { bottom: 8%; left: 40%; font-size: 1.3rem; animation-delay: 1.8s; }
 .download__stars span:nth-child(5) { top: 6%;  left: 52%; font-size: 1.1rem; color: var(--celeste); text-shadow: none; animation-delay: 2.4s; }
 .download__stars span:nth-child(6) { bottom: 14%; right: 3%; font-size: 1.4rem; color: var(--magenta); text-shadow: none; animation-delay: .9s; }
+/* celular y tablet: las estrellitas no pisan los textos */
+@media (max-width: 1099px) {
+  .download__stars span:nth-child(5) { left: 68%; }
+}
+@media (max-width: 767px) {
+  .download__stars span:nth-child(1) { top: 3.5%; }
+  .download__stars span:nth-child(2) { top: 7%; right: 8%; }
+  .download__stars span:nth-child(5) { display: none; }
+}
 @keyframes twinkle {
   0%, 100% { opacity: 1; transform: scale(1) rotate(0); }
   50% { opacity: .45; transform: scale(.75) rotate(20deg); }
@@ -866,6 +877,10 @@ a { color: inherit; }
   transition: background .2s ease, color .2s ease;
 }
 .footer__social a:hover { background: var(--blanco); color: var(--azul); }
+/* celulares muy angostos: Spotify y YouTube en la misma línea */
+@media (max-width: 359px) {
+  .platform { gap: 8px; padding: 12px 14px 12px 10px; }
+}
 /* celular: las cuatro redes en una sola línea */
 @media (max-width: 479px) {
   .footer__social { flex-wrap: nowrap; gap: 6px; width: 100%; }
@@ -878,7 +893,7 @@ a { color: inherit; }
   gap: 4px;
   font-size: .95rem;
 }
-.footer__contact a { text-decoration: none; }
+.footer__contact a { text-decoration: none; padding: 6px 0; margin: -6px 0; }
 .footer__contact a:hover { text-decoration: underline; }
 
 /* última línea: copyright + sello discográfico */
@@ -916,12 +931,13 @@ a { color: inherit; }
     font-weight: 600;
     font-size: .95rem;
     position: relative;
+    padding: 10px 0;   /* más fácil de tocar en tablet */
   }
   .nav a::after {
     content: "";
     position: absolute;
     left: 0;
-    bottom: -4px;
+    bottom: 6px;
     width: 0;
     height: 3px;
     border-radius: 3px;
@@ -1072,6 +1088,12 @@ html:has(.popup[open]) { overflow: hidden; }
 }
 .popup__title { margin: 0 0 6px; color: var(--oro); font-size: 1.4rem; font-weight: 800; line-height: 1.15; text-wrap: balance; outline: none; }
 .popup__text { max-width: 270px; margin: 0 auto 16px; font-size: .92rem; line-height: 1.45; text-wrap: balance; }
+/* celular acostado: tapa a la izquierda y texto a la derecha, para que entre el botón */
+@media (max-height: 480px) and (min-width: 540px) {
+  .popup { width: min(520px, calc(100vw - 40px)); padding: 26px 26px 26px 232px; }
+  .popup__img { position: absolute; left: 30px; top: 50%; width: min(180px, 60dvh); margin: 0; transform: translateY(-50%) rotate(-3deg); }
+  .popup__title { margin-top: 14px; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .hero__stars, .player, .reyes-list__icon, .reyes-list__check, .eq i, .downloads, .download__stars span, .lead-form__btn, .popup { animation: none !important; }

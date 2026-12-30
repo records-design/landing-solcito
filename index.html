@@ -9,7 +9,7 @@
   <!-- Redes sociales (al compartir el link) -->
   <meta property="og:title" content="Solcito · Los Reyes hoy seguro llegarán">
   <meta property="og:description" content="¡Ya salió mi nueva canción! Escuchala en tu plataforma favorita.">
-  <meta property="og:image" content="imagenes/web/tapa-reyes.jpg">
+  <meta property="og:image" content="imagenes/web/tapa-reyes-v2.jpg">
   <meta property="og:type" content="website">
 
   <link rel="icon" type="image/png" href="imagenes/web/favicon.png">
@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 
@@ -64,6 +64,28 @@
             ¡y vení a cantar conmigo mi canción más mágica del verano!
           </p>
 
+          <!-- ===== Checklist de la noche de Reyes ===== -->
+          <div class="reyes-list">
+            <p class="reyes-list__title" id="reyesListTitle">¿Tenés todo listo para los Reyes?</p>
+            <ul class="reyes-list__items" aria-labelledby="reyesListTitle">
+              <li>
+                <span class="reyes-list__check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg></span>
+                <svg class="reyes-list__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 18a15 14 0 0 1 30 0" fill="none" stroke="#c9d6ee" stroke-width="2.5"/><path d="M7 18h34l-4 22a4 4 0 0 1-4 3H15a4 4 0 0 1-4-3z" fill="#e52622"/><ellipse cx="24" cy="18" rx="17" ry="5" fill="#b51a17"/><ellipse cx="24" cy="18.6" rx="14" ry="3.5" fill="#6addff"/></svg>
+                <span class="reyes-list__name">Agua</span>
+              </li>
+              <li>
+                <span class="reyes-list__check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg></span>
+                <svg class="reyes-list__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M20 42C18 28 12 20 4 17c4 7 6 15 8 25zM28 42c2-14 8-22 16-25-4 7-6 15-8 25z" fill="#2f9e44"/><path d="M17 42C16 25 18 14 24 5c6 9 8 20 7 37z" fill="#51cf66"/><path d="M13 42c0-9-3-15-7-18 8 2 13 9 14 18zM35 42c0-9 3-15 7-18-8 2-13 9-14 18z" fill="#8ce99a"/></svg>
+                <span class="reyes-list__name">Pastito</span>
+              </li>
+              <li>
+                <span class="reyes-list__check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg></span>
+                <svg class="reyes-list__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M5 14c4 3 9 3 13-1l10 11c3 3 8 3 12 5 3 1 4 4 4 7H5c-2-7-2-15 0-22z" fill="#b58be0"/><path d="M5 14c4 3 9 3 13-1l3 3.500c-5 4.500-12 5-16.800 3z" fill="#e3cdf7"/><path d="M20 24l6-4M24.500 28l6-4" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="3" y="35" width="42" height="6" rx="3" fill="#6addff"/></svg>
+                <span class="reyes-list__name">Zapatitos</span>
+              </li>
+            </ul>
+          </div>
+
           <!-- 🔗 Reemplazar los "#" por los links reales de la canción -->
           <div class="platforms" aria-label="Escuchar la canción">
             <a href="https://open.spotify.com/intl-es/album/4alpa8mmTravW7JutbxdYm" data-track-button="spotify_portada" class="platform platform--spotify" target="_blank" rel="noopener">
@@ -75,6 +97,9 @@
               YouTube
             </a>
           </div>
+
+          <!-- Sponsor de la canción: a la vista y aparte de la checklist, sin link -->
+          <p class="sponsor">Esta canción cuenta con el apoyo de <img src="imagenes/web/logo-footy.webp" alt="Footy" width="298" height="297"></p>
         </div>
 
         <div class="hero__cover">
@@ -82,9 +107,9 @@
           <div class="player" id="player">
             <div class="player__art-wrap">
               <div class="player__art">
-                <img src="imagenes/web/tapa-reyes.webp" alt="Arte de tapa de la canción Los Reyes hoy seguro llegarán" width="1200" height="1200">
+                <img src="imagenes/web/tapa-reyes-v2.webp" alt="Arte de tapa de la canción Los Reyes hoy seguro llegarán" width="1200" height="1200">
               </div>
-              <!-- sello abajo a la derecha de la tapa, para no tapar el título -->
+              <!-- sello a la derecha, sobre el cielo, para no tapar el título ni las zapatillas -->
               <span class="cover__badge">¡Ya<br>salió!</span>
             </div>
 
@@ -283,7 +308,7 @@
   <dialog class="popup" id="popup" aria-labelledby="popupTitulo">
     <button class="popup__close" type="button" aria-label="Cerrar">✕</button>
     <span class="popup__tag"><span aria-hidden="true">👑</span> ¡Regalo de Reyes!</span>
-    <img class="popup__img" src="imagenes/web/tapa-reyes.webp" alt="Solcito con un regalo en las manos, junto a los tres Reyes Magos y su camello" width="1200" height="1200">
+    <img class="popup__img" src="imagenes/web/tapa-reyes-v2.webp" alt="Solcito con un regalo en las manos, junto a los tres Reyes Magos y su camello" width="1200" height="1200">
     <h2 class="popup__title" id="popupTitulo" tabindex="-1" autofocus>¡Tengo un regalo para vos!</h2>
     <p class="popup__text">Un cuaderno para colorear, la letra de mi canción y la carta para los Reyes Magos.</p>
     <button class="btn btn--red popup__go" type="button">¡Lo quiero!</button>

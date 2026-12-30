@@ -377,7 +377,7 @@ a { color: inherit; }
 }
 
 /* logos de la colaboración: Solcito | Footy */
-.collab { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 20px; }
+.collab { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 28px; }
 .collab__solcito { width: 108px; height: auto; margin: -6px -8px; }  /* el archivo trae aire alrededor */
 .collab__line { width: 2px; height: 40px; border-radius: 2px; background: var(--blanco); opacity: .55; }
 .collab__footy { width: 96px; height: auto; }
@@ -512,7 +512,10 @@ a { color: inherit; }
   display: grid;
   place-items: center;
   box-shadow: 0 5px 0 #002a63;
+  transition: transform .15s, box-shadow .15s;
 }
+.player__main:hover { transform: scale(1.06); }
+.player__main:active { transform: translateY(4px); box-shadow: 0 1px 0 #002a63; }
 
 .cover__badge {
   position: absolute;
@@ -940,7 +943,6 @@ a { color: inherit; }
   .hero__text { flex: 1.1; }
   .hero__lead { margin-left: 0; }
   .reyes-list { margin-left: 0; }
-  .collab { justify-content: flex-start; }
   .platforms { justify-content: flex-start; }
   .hero__cover { flex: 0 0 420px; width: 420px; margin: 0; }
   .cover__badge { width: 108px; height: 108px; font-size: 1.15rem; right: -34px; }

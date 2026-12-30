@@ -93,7 +93,7 @@ const pct = (a, b) => +b ? (a / b * 100).toLocaleString('es-AR', { maximumFracti
 // Los nombres de fuentes y anuncios llegan por la URL: siempre como texto, nunca como HTML.
 const el = (t, txt, c) => { const e = document.createElement(t); if (txt != null) e.textContent = txt; if (c) e.className = c; return e; };
 const NOMBRES = { directo: 'Directo / sin etiqueta', ig: 'Instagram', instagram: 'Instagram', fb: 'Facebook', facebook: 'Facebook', an: 'Audience Network', msg: 'Messenger', google: 'Google', tiktok: 'TikTok', mobile: 'Celular', desktop: 'Computadora', tablet: 'Tablet', '?': 'Sin dato',
-  spotify_portada: 'Spotify (portada)', spotify_canciones: 'Spotify (canciones)', spotify_pie: 'Spotify (pie)', youtube_portada: 'YouTube (portada)', youtube_canciones: 'YouTube (canciones)', youtube_pie: 'YouTube (pie)',
+  spotify_portada: 'Spotify (portada)', spotify_canciones: 'Spotify (canciones)', spotify_pie: 'Spotify (pie)', spotify_reproductor: 'Spotify (reproductor)', youtube_portada: 'YouTube (portada)', youtube_canciones: 'YouTube (canciones)', youtube_pie: 'YouTube (pie)',
   apple_canciones: 'Apple Music', amazon_canciones: 'Amazon Music', instagram_pie: 'Instagram', tiktok_pie: 'TikTok', descarga_cuaderno: 'Descargó el cuaderno', descarga_letra: 'Descargó la letra', descarga_carta: 'Descargó la carta',
   PageView: 'Entró a la página (PageView)', EscucharCancion: 'Fue a escuchar (EscucharCancion)', Lead: 'Dejó el mail (Lead)', Descarga: 'Descargó (Descarga)', ClicBoton: 'Otros clics (ClicBoton)',
   menu_escuchala: 'Menú: ¡Escuchala!', menu_descargable: 'Menú: Descargable', web_soysolcito: 'www.soysolcito.com', contrataciones: 'Contrataciones', prensa: 'Prensa' };

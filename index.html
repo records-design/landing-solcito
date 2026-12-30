@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=13">
+  <link rel="stylesheet" href="style.css?v=15">
 </head>
 <body>
 
@@ -84,12 +84,6 @@
                 <span class="reyes-list__name">Zapatillas</span>
               </li>
             </ul>
-            <!-- Colaboración: Solcito | Footy (sin link) -->
-            <div class="collab" role="img" aria-label="Solcito junto a Footy">
-              <img class="collab__solcito" src="imagenes/web/logo-solcito.webp" alt="" width="900" height="820">
-              <span class="collab__line"></span>
-              <img class="collab__footy" src="imagenes/web/logo-footy-v2.webp?v=1" alt="" width="500" height="229">
-            </div>
           </div>
 
           <!-- 🔗 Reemplazar los "#" por los links reales de la canción -->
@@ -106,7 +100,7 @@
         </div>
 
         <div class="hero__cover">
-          <!-- ===== Reproductor (solo de muestra: no reproduce nada) ===== -->
+          <!-- ===== Reproductor (el play abre la canción en Spotify) ===== -->
           <div class="player" id="player">
             <div class="player__art-wrap">
               <div class="player__art">
@@ -127,8 +121,8 @@
             <div class="player__progress">
               <div class="player__bar"><span style="width: 35%"></span></div>
               <div class="player__times">
-                <span>1:04</span>
-                <span>3:02</span>
+                <span>0:52</span>
+                <span>2:28</span>
               </div>
             </div>
 
@@ -136,13 +130,20 @@
               <span class="player__ctrl" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="M17 6v12l-8.5-6z"/><rect x="6" y="6" width="2.2" height="12" rx="1"/></svg>
               </span>
-              <span class="player__main" aria-hidden="true">
-                <svg class="icon-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg>
-              </span>
+              <a class="player__main" href="https://open.spotify.com/track/7ltCBZBeb98ML1MuiWYafH" data-track-button="spotify_reproductor" target="_blank" rel="noopener" aria-label="Escuchar Los Reyes hoy seguro llegarán en Spotify">
+                <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+              </a>
               <span class="player__ctrl" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="M7 6v12l8.5-6z"/><rect x="15.8" y="6" width="2.2" height="12" rx="1"/></svg>
               </span>
             </div>
+          </div>
+
+          <!-- Colaboración: Solcito | Footy (sin link) -->
+          <div class="collab" role="img" aria-label="Solcito junto a Footy">
+            <img class="collab__solcito" src="imagenes/web/logo-solcito.webp" alt="" width="900" height="820">
+            <span class="collab__line"></span>
+            <img class="collab__footy" src="imagenes/web/logo-footy-v2.webp?v=1" alt="" width="500" height="229">
           </div>
         </div>
       </div>

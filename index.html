@@ -9,7 +9,7 @@
   <!-- Redes sociales (al compartir el link) -->
   <meta property="og:title" content="Solcito · Los Reyes hoy seguro llegarán">
   <meta property="og:description" content="¡Ya salió mi nueva canción! Escuchala en tu plataforma favorita.">
-  <meta property="og:image" content="imagenes/web/tapa-reyes-v2.jpg">
+  <meta property="og:image" content="imagenes/web/tapa-reyes-v2.jpg?v=1">
   <meta property="og:type" content="website">
 
   <link rel="icon" type="image/png" href="imagenes/web/favicon.png">
@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
 
@@ -80,10 +80,16 @@
               </li>
               <li>
                 <span class="reyes-list__check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg></span>
-                <img class="reyes-list__icon reyes-list__icon--foto" src="imagenes/web/zapatillas-tapa.webp" alt="" width="320" height="173">
+                <img class="reyes-list__icon reyes-list__icon--foto" src="imagenes/web/zapatillas-tapa.webp?v=1" alt="" width="320" height="173">
                 <span class="reyes-list__name">Zapatillas</span>
               </li>
             </ul>
+            <!-- Colaboración: Solcito | Footy (sin link) -->
+            <div class="collab" role="img" aria-label="Solcito junto a Footy">
+              <img class="collab__solcito" src="imagenes/web/logo-solcito.webp" alt="" width="900" height="820">
+              <span class="collab__line"></span>
+              <img class="collab__footy" src="imagenes/web/logo-footy-v2.webp?v=1" alt="" width="500" height="229">
+            </div>
           </div>
 
           <!-- 🔗 Reemplazar los "#" por los links reales de la canción -->
@@ -104,7 +110,7 @@
           <div class="player" id="player">
             <div class="player__art-wrap">
               <div class="player__art">
-                <img src="imagenes/web/tapa-reyes-v2.webp" alt="Arte de tapa de la canción Los Reyes hoy seguro llegarán" width="1200" height="1200">
+                <img src="imagenes/web/tapa-reyes-v2.webp?v=1" alt="Arte de tapa de la canción Los Reyes hoy seguro llegarán" width="1200" height="1200">
               </div>
               <!-- sello a la derecha, sobre el cielo, para no tapar el título ni las zapatillas -->
               <span class="cover__badge">¡Ya<br>salió!</span>
@@ -137,9 +143,6 @@
                 <svg viewBox="0 0 24 24"><path d="M7 6v12l8.5-6z"/><rect x="15.8" y="6" width="2.2" height="12" rx="1"/></svg>
               </span>
             </div>
-
-            <!-- Marca que colabora con la canción -->
-            <img class="player__brand" src="imagenes/web/logo-footy-v2.webp" alt="Footy" width="500" height="229">
           </div>
         </div>
       </div>
@@ -308,7 +311,7 @@
   <dialog class="popup" id="popup" aria-labelledby="popupTitulo">
     <button class="popup__close" type="button" aria-label="Cerrar">✕</button>
     <span class="popup__tag"><span aria-hidden="true">👑</span> ¡Regalo de Reyes!</span>
-    <img class="popup__img" src="imagenes/web/tapa-reyes-v2.webp" alt="Solcito con un regalo en las manos, junto a los tres Reyes Magos y su camello" width="1200" height="1200">
+    <img class="popup__img" src="imagenes/web/tapa-reyes-v2.webp?v=1" alt="Solcito con un regalo en las manos, junto a los tres Reyes Magos y su camello" width="1200" height="1200">
     <h2 class="popup__title" id="popupTitulo" tabindex="-1" autofocus>¡Tengo un regalo para vos!</h2>
     <p class="popup__text">Un cuaderno para colorear, la letra de mi canción y la carta para los Reyes Magos.</p>
     <button class="btn btn--red popup__go" type="button">¡Lo quiero!</button>
